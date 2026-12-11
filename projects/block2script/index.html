@@ -37,36 +37,1196 @@
 <section id="samples" class="detail-section samples" aria-labelledby="samples-title">
 <h2 id="samples-title">すぐ試せるサンプル4作品</h2>
 <p>完成品（.sb3）を保存し、Block2Scriptの「ファイル」→「コンピューターから読み込む」で開き、緑の旗を押します。キー操作の前にステージを一度クリックします。</p>
-<p>編集用コード（.b2s）を試すときは、新しい作品で拡張機能を追加し、Block2Botを選びます。「コードを開く」からファイルを選び、「検証」→「Scratchへ反映」を押します。</p>
+<p>コードを試すときは、「コードを表示」→「コードをコピー」を押します。Block2Scriptで新しい作品を開き、指定の拡張機能を追加してBlock2Botを選びます。右のScript欄に貼り付け、「検証」→「Scratchへ反映」を押します。</p>
 <div class="sample-actions">
 <a class="button secondary" href="https://playa2021git.github.io/block2script/" target="_blank" rel="noopener noreferrer">Block2Scriptを開く <span aria-hidden="true">↗</span></a>
 <a class="button secondary" href="samples/Block2Script-4-demos.zip" download>4作品をまとめて保存（ZIP） <span aria-hidden="true">↓</span></a>
 </div>
 <div class="sample-grid"><article class="sample-card">
-<h3>NEON SNAKE</h3><p>光る餌を食べると蛇が伸び、スピードが上がります。Spaceで開始・再戦し、矢印キーで操作します。</p>
+<h3>NEON SNAKE</h3><p>光る餌を食べると蛇が伸び、スピードが上がります。Spaceで開始・再戦し、矢印キーを一度押すと次のマスで曲がります。</p>
 <p class="sample-extension">編集用コードの拡張機能「ペン」</p>
 <div class="sample-actions">
 <a class="button primary" href="samples/01-neon-snake.sb3" download aria-label="NEON SNAKEの完成品（.sb3）">完成品 .sb3 <span aria-hidden="true">↓</span></a>
-<a class="button secondary" href="samples/01-neon-snake.b2s" download aria-label="NEON SNAKEの編集用コード（.b2s）">編集用 .b2s <span aria-hidden="true">↓</span></a>
-</div></article><article class="sample-card">
+</div>
+<details class="sample-code">
+<summary>コードを表示</summary>
+<div class="sample-actions">
+<button class="button secondary" type="button" data-copy-sample hidden>コードをコピー</button>
+<a class="button secondary" href="samples/01-neon-snake.txt" download>テキストを保存 .txt <span aria-hidden="true">↓</span></a>
+</div>
+<p class="sample-copy-status" role="status"></p>
+<pre tabindex="0" aria-label="NEON SNAKEのコード全文"><code>// NEON SNAKE ｜ 光る餌を食べると一マス伸びる
+// 拡張「ペン」を追加。Block2Botに貼り付け、緑の旗 → ステージをクリック → Space。
+// 矢印キーは一度押せば曲がる。壁や体に当たると終了。5個ごとの餌は3点。Spaceで再戦。
+
+scratch.script({x: 32, y: 36}, () =&gt; {
+  scratch.event_whenflagclicked({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -186, Y: 137});
+  scratch.looks_setsizeto({SIZE: 23});
+  scratch.looks_show({});
+  scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;最高得点&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;最高得点&quot;, VALUE: 0});
+  }});
+  scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面をリセット&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+  scratch.data_setvariableto({VARIABLE: &quot;ゲーム状態&quot;, VALUE: &quot;READY&quot;});
+  scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面と蛇を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+  scratch.looks_say({MESSAGE: &quot;NEON SNAKE  ｜  Space で開始・矢印で曲がる&quot;});
+  scratch.control_forever({SUBSTACK: () =&gt; {
+    scratch.control_wait_until({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;再戦する&quot;}), OPERAND2: 1})});
+    scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面をリセット&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+    scratch.looks_say({MESSAGE: scratch.operator_join({STRING1: &quot;NEON SNAKE  ｜  &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;得点&quot;}), STRING2: scratch.operator_join({STRING1: &quot;点  BEST &quot;, STRING2: scratch.data_variable({VARIABLE: &quot;最高得点&quot;})})})})});
+    scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面と蛇を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+    scratch.control_repeat_until({CONDITION: scratch.operator_not({OPERAND: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;RUN&quot;})}), SUBSTACK: () =&gt; {
+      scratch.control_wait({DURATION: scratch.data_variable({VARIABLE: &quot;待ち時間&quot;})});
+      scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;予約した方向に一歩進む&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+      scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面と蛇を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+      scratch.looks_say({MESSAGE: scratch.operator_join({STRING1: &quot;NEON SNAKE  ｜  &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;得点&quot;}), STRING2: scratch.operator_join({STRING1: &quot;点  BEST &quot;, STRING2: scratch.data_variable({VARIABLE: &quot;最高得点&quot;})})})})});
+    }});
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;WIN&quot;}), SUBSTACK: () =&gt; {
+      scratch.looks_say({MESSAGE: scratch.operator_join({STRING1: &quot;盤面制覇！ &quot;, STRING2: scratch.data_variable({VARIABLE: &quot;得点&quot;})})});
+    }, SUBSTACK2: () =&gt; {
+      scratch.looks_say({MESSAGE: scratch.operator_join({STRING1: &quot;終了  &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;得点&quot;}), STRING2: scratch.operator_join({STRING1: &quot;点 / BEST &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;最高得点&quot;}), STRING2: &quot;  ｜  Space で再戦&quot;})})})})});
+    }});
+  }});
+});
+
+scratch.script({x: 390, y: 36}, () =&gt; {
+  scratch.event_whenkeypressed({KEY_OPTION: &quot;up arrow&quot;});
+  // 次の移動まで、最大2回分の曲がり方を覚える。
+  scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;RUN&quot;}), OPERAND2: scratch.operator_lt({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 2})}), SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 0, NUM2: scratch.data_variable({VARIABLE: &quot;進行方向&quot;})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 0});
+      }});
+    }, SUBSTACK2: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 0, NUM2: scratch.data_itemoflist({LIST: &quot;次の方向&quot;, INDEX: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;})})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 0});
+      }});
+    }});
+  }});
+});
+
+scratch.script({x: 780, y: 36}, () =&gt; {
+  scratch.event_whenkeypressed({KEY_OPTION: &quot;right arrow&quot;});
+  // 次の移動まで、最大2回分の曲がり方を覚える。
+  scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;RUN&quot;}), OPERAND2: scratch.operator_lt({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 2})}), SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 1, NUM2: scratch.data_variable({VARIABLE: &quot;進行方向&quot;})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 1});
+      }});
+    }, SUBSTACK2: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 1, NUM2: scratch.data_itemoflist({LIST: &quot;次の方向&quot;, INDEX: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;})})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 1});
+      }});
+    }});
+  }});
+});
+
+scratch.script({x: 1170, y: 36}, () =&gt; {
+  scratch.event_whenkeypressed({KEY_OPTION: &quot;down arrow&quot;});
+  // 次の移動まで、最大2回分の曲がり方を覚える。
+  scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;RUN&quot;}), OPERAND2: scratch.operator_lt({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 2})}), SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 2, NUM2: scratch.data_variable({VARIABLE: &quot;進行方向&quot;})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 2});
+      }});
+    }, SUBSTACK2: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 2, NUM2: scratch.data_itemoflist({LIST: &quot;次の方向&quot;, INDEX: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;})})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 2});
+      }});
+    }});
+  }});
+});
+
+scratch.script({x: 1560, y: 36}, () =&gt; {
+  scratch.event_whenkeypressed({KEY_OPTION: &quot;left arrow&quot;});
+  // 次の移動まで、最大2回分の曲がり方を覚える。
+  scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;RUN&quot;}), OPERAND2: scratch.operator_lt({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 2})}), SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;進行方向&quot;})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 3});
+      }});
+    }, SUBSTACK2: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: 3, NUM2: scratch.data_itemoflist({LIST: &quot;次の方向&quot;, INDEX: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;})})}), NUM2: 2}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_addtolist({LIST: &quot;次の方向&quot;, ITEM: 3});
+      }});
+    }});
+  }});
+});
+
+scratch.script({x: 1950, y: 36}, () =&gt; {
+  scratch.event_whenkeypressed({KEY_OPTION: &quot;space&quot;});
+  scratch.control_if({CONDITION: scratch.operator_not({OPERAND: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;RUN&quot;})}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;再戦する&quot;, VALUE: 1});
+  }});
+});
+
+scratch.script({x: 32, y: 500}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-32-500&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面をリセット&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-32-500&quot;:{&quot;id&quot;:&quot;proto-32-500&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面をリセット&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.data_deletealloflist({LIST: &quot;蛇のマス&quot;});
+  scratch.data_addtolist({LIST: &quot;蛇のマス&quot;, ITEM: 103});
+  scratch.data_addtolist({LIST: &quot;蛇のマス&quot;, ITEM: 102});
+  scratch.data_addtolist({LIST: &quot;蛇のマス&quot;, ITEM: 101});
+  scratch.data_setvariableto({VARIABLE: &quot;頭X&quot;, VALUE: 3});
+  scratch.data_setvariableto({VARIABLE: &quot;頭Y&quot;, VALUE: 5});
+  scratch.data_setvariableto({VARIABLE: &quot;横の向き&quot;, VALUE: 1});
+  scratch.data_setvariableto({VARIABLE: &quot;縦の向き&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;進行方向&quot;, VALUE: 1});
+  scratch.data_deletealloflist({LIST: &quot;次の方向&quot;});
+  scratch.data_setvariableto({VARIABLE: &quot;再戦する&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;得点&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;待ち時間&quot;, VALUE: 0.19});
+  scratch.data_setvariableto({VARIABLE: &quot;点灯&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;ゲーム状態&quot;, VALUE: &quot;RUN&quot;});
+  scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;空いているマスに餌&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+});
+
+scratch.script({x: 450, y: 500}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-450-500&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;空いているマスに餌&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-450-500&quot;:{&quot;id&quot;:&quot;proto-450-500&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;空いているマスに餌&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_lengthoflist({LIST: &quot;蛇のマス&quot;}), OPERAND2: 240}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;ゲーム状態&quot;, VALUE: &quot;WIN&quot;});
+  }, SUBSTACK2: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;餌のマス&quot;, VALUE: scratch.operator_random({FROM: 0, TO: 239})});
+    scratch.control_repeat_until({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_itemnumoflist({LIST: &quot;蛇のマス&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;})}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;餌のマス&quot;, VALUE: scratch.operator_mod({NUM1: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;}), NUM2: 1}), NUM2: 240})});
+    }});
+  }});
+});
+
+scratch.script({x: 860, y: 500}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-860-500&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;予約した方向に一歩進む&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-860-500&quot;:{&quot;id&quot;:&quot;proto-860-500&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;予約した方向に一歩進む&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_lengthoflist({LIST: &quot;次の方向&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;進行方向&quot;, VALUE: scratch.data_itemoflist({LIST: &quot;次の方向&quot;, INDEX: 1})});
+    scratch.data_deleteoflist({LIST: &quot;次の方向&quot;, INDEX: 1});
+    scratch.data_setvariableto({VARIABLE: &quot;横の向き&quot;, VALUE: scratch.operator_round({NUM: scratch.operator_mathop({OPERATOR: &quot;sin&quot;, NUM: scratch.operator_multiply({NUM1: 90, NUM2: scratch.data_variable({VARIABLE: &quot;進行方向&quot;})})})})});
+    scratch.data_setvariableto({VARIABLE: &quot;縦の向き&quot;, VALUE: scratch.operator_round({NUM: scratch.operator_mathop({OPERATOR: &quot;cos&quot;, NUM: scratch.operator_multiply({NUM1: 90, NUM2: scratch.data_variable({VARIABLE: &quot;進行方向&quot;})})})})});
+  }});
+  scratch.data_changevariableby({VARIABLE: &quot;頭X&quot;, VALUE: scratch.data_variable({VARIABLE: &quot;横の向き&quot;})});
+  scratch.data_changevariableby({VARIABLE: &quot;頭Y&quot;, VALUE: scratch.data_variable({VARIABLE: &quot;縦の向き&quot;})});
+  scratch.data_changevariableby({VARIABLE: &quot;点灯&quot;, VALUE: 1});
+  scratch.control_if_else({CONDITION: scratch.operator_or({OPERAND1: scratch.operator_or({OPERAND1: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;頭X&quot;}), OPERAND2: 0}), OPERAND2: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;頭X&quot;}), OPERAND2: 19})}), OPERAND2: scratch.operator_or({OPERAND1: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;頭Y&quot;}), OPERAND2: 0}), OPERAND2: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;頭Y&quot;}), OPERAND2: 11})})}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;ゲーム状態&quot;, VALUE: &quot;OVER&quot;});
+  }, SUBSTACK2: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;次のマス&quot;, VALUE: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;頭X&quot;}), NUM2: scratch.operator_multiply({NUM1: 20, NUM2: scratch.data_variable({VARIABLE: &quot;頭Y&quot;})})})});
+    scratch.data_setvariableto({VARIABLE: &quot;食べる&quot;, VALUE: 0});
+    scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;次のマス&quot;}), OPERAND2: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;})}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;食べる&quot;, VALUE: 1});
+    }});
+    scratch.control_if_else({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_gt({OPERAND1: scratch.data_itemnumoflist({LIST: &quot;蛇のマス&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;次のマス&quot;})}), OPERAND2: 0}), OPERAND2: scratch.operator_or({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;食べる&quot;}), OPERAND2: 1}), OPERAND2: scratch.operator_not({OPERAND: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;次のマス&quot;}), OPERAND2: scratch.data_itemoflist({LIST: &quot;蛇のマス&quot;, INDEX: scratch.data_lengthoflist({LIST: &quot;蛇のマス&quot;})})})})})}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;ゲーム状態&quot;, VALUE: &quot;OVER&quot;});
+    }, SUBSTACK2: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;食べる&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+        scratch.data_deleteoflist({LIST: &quot;蛇のマス&quot;, INDEX: scratch.data_lengthoflist({LIST: &quot;蛇のマス&quot;})});
+      }});
+      scratch.data_insertatlist({LIST: &quot;蛇のマス&quot;, INDEX: 1, ITEM: scratch.data_variable({VARIABLE: &quot;次のマス&quot;})});
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;食べる&quot;}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: scratch.data_lengthoflist({LIST: &quot;蛇のマス&quot;}), NUM2: 3}), NUM2: 5}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+          scratch.data_changevariableby({VARIABLE: &quot;得点&quot;, VALUE: 3});
+        }, SUBSTACK2: () =&gt; {
+          scratch.data_changevariableby({VARIABLE: &quot;得点&quot;, VALUE: 1});
+        }});
+        scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;得点&quot;}), OPERAND2: scratch.data_variable({VARIABLE: &quot;最高得点&quot;})}), SUBSTACK: () =&gt; {
+          scratch.data_setvariableto({VARIABLE: &quot;最高得点&quot;, VALUE: scratch.data_variable({VARIABLE: &quot;得点&quot;})});
+        }});
+        scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;待ち時間&quot;}), OPERAND2: 0.085}), SUBSTACK: () =&gt; {
+          scratch.data_changevariableby({VARIABLE: &quot;待ち時間&quot;, VALUE: -0.006});
+        }});
+        scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;空いているマスに餌&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+      }});
+    }});
+  }});
+});
+
+scratch.script({x: 1340, y: 500}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-1340-500&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面と蛇を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-1340-500&quot;:{&quot;id&quot;:&quot;proto-1340-500&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;盤面と蛇を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.pen_clear({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#111B35&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 62});
+  scratch.motion_gotoxy({X: -240, Y: -153});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -153});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: -92});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -92});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: -31});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -31});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 30});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 30});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 91});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 91});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 152});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 152});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#415E93&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 3});
+  scratch.motion_gotoxy({X: -183, Y: -111});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 183, Y: -111});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 183, Y: -111});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 183, Y: 111});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 183, Y: 111});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -183, Y: 111});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -183, Y: 111});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -183, Y: -111});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#223758&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 2});
+  scratch.data_setvariableto({VARIABLE: &quot;描画番号&quot;, VALUE: -171});
+  scratch.control_repeat({TIMES: 20, SUBSTACK: () =&gt; {
+    scratch.motion_gotoxy({X: scratch.data_variable({VARIABLE: &quot;描画番号&quot;}), Y: -102});
+    scratch.pen_penDown({});
+    scratch.motion_gotoxy({X: scratch.data_variable({VARIABLE: &quot;描画番号&quot;}), Y: 102});
+    scratch.pen_penUp({});
+    scratch.data_changevariableby({VARIABLE: &quot;描画番号&quot;, VALUE: 18});
+  }});
+  scratch.data_setvariableto({VARIABLE: &quot;描画番号&quot;, VALUE: -99});
+  scratch.control_repeat({TIMES: 12, SUBSTACK: () =&gt; {
+    scratch.motion_gotoxy({X: -172, Y: scratch.data_variable({VARIABLE: &quot;描画番号&quot;})});
+    scratch.pen_penDown({});
+    scratch.motion_gotoxy({X: 172, Y: scratch.data_variable({VARIABLE: &quot;描画番号&quot;})});
+    scratch.pen_penUp({});
+    scratch.data_changevariableby({VARIABLE: &quot;描画番号&quot;, VALUE: 18});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_not({OPERAND: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;ゲーム状態&quot;}), OPERAND2: &quot;WIN&quot;})}), SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;点灯&quot;}), NUM2: 4}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#895B25&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 23});
+    }, SUBSTACK2: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#714727&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 19});
+    }});
+    scratch.motion_gotoxy({X: scratch.operator_add({NUM1: -171, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;}), NUM2: 20})})}), Y: scratch.operator_add({NUM1: -99, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mathop({OPERATOR: &quot;floor&quot;, NUM: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;}), NUM2: 20})})})})});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_subtract({NUM1: scratch.data_lengthoflist({LIST: &quot;蛇のマス&quot;}), NUM2: 2}), NUM2: 5}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#FFEF36&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 14});
+    }, SUBSTACK2: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#FFBF55&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 12});
+    }});
+    scratch.motion_gotoxy({X: scratch.operator_add({NUM1: -171, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;}), NUM2: 20})})}), Y: scratch.operator_add({NUM1: -99, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mathop({OPERATOR: &quot;floor&quot;, NUM: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;}), NUM2: 20})})})})});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+    scratch.pen_setPenColorToColor({COLOR: &quot;#FFF5C2&quot;});
+    scratch.pen_setPenSizeTo({SIZE: 5});
+    scratch.motion_gotoxy({X: scratch.operator_add({NUM1: -171, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;}), NUM2: 20})})}), Y: scratch.operator_add({NUM1: -99, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mathop({OPERATOR: &quot;floor&quot;, NUM: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;餌のマス&quot;}), NUM2: 20})})})})});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+  }});
+  scratch.data_setvariableto({VARIABLE: &quot;描画番号&quot;, VALUE: scratch.data_lengthoflist({LIST: &quot;蛇のマス&quot;})});
+  scratch.control_repeat({TIMES: scratch.data_lengthoflist({LIST: &quot;蛇のマス&quot;}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;描画マス&quot;, VALUE: scratch.data_itemoflist({LIST: &quot;蛇のマス&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;描画番号&quot;})})});
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;描画番号&quot;}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#B5FFE3&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 16});
+    }, SUBSTACK2: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#1DE6AC&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 13});
+    }});
+    scratch.motion_gotoxy({X: scratch.operator_add({NUM1: -171, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;描画マス&quot;}), NUM2: 20})})}), Y: scratch.operator_add({NUM1: -99, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mathop({OPERATOR: &quot;floor&quot;, NUM: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;描画マス&quot;}), NUM2: 20})})})})});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+    scratch.data_changevariableby({VARIABLE: &quot;描画番号&quot;, VALUE: -1});
+  }});
+  scratch.data_setvariableto({VARIABLE: &quot;描画マス&quot;, VALUE: scratch.data_itemoflist({LIST: &quot;蛇のマス&quot;, INDEX: 1})});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#074B47&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 4});
+  scratch.motion_gotoxy({X: scratch.operator_add({NUM1: scratch.operator_add({NUM1: -171, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;描画マス&quot;}), NUM2: 20})})}), NUM2: scratch.operator_subtract({NUM1: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;横の向き&quot;})}), NUM2: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;縦の向き&quot;})})})}), Y: scratch.operator_add({NUM1: scratch.operator_add({NUM1: -99, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mathop({OPERATOR: &quot;floor&quot;, NUM: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;描画マス&quot;}), NUM2: 20})})})}), NUM2: scratch.operator_add({NUM1: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;縦の向き&quot;})}), NUM2: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;横の向き&quot;})})})})});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: scratch.operator_add({NUM1: scratch.operator_add({NUM1: -171, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;描画マス&quot;}), NUM2: 20})})}), NUM2: scratch.operator_add({NUM1: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;横の向き&quot;})}), NUM2: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;縦の向き&quot;})})})}), Y: scratch.operator_add({NUM1: scratch.operator_add({NUM1: -99, NUM2: scratch.operator_multiply({NUM1: 18, NUM2: scratch.operator_mathop({OPERATOR: &quot;floor&quot;, NUM: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;描画マス&quot;}), NUM2: 20})})})}), NUM2: scratch.operator_subtract({NUM1: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;縦の向き&quot;})}), NUM2: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;横の向き&quot;})})})})});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -188, Y: 136});
+});
+</code></pre>
+</details>
+</article><article class="sample-card">
 <h3>第九ビート</h3><p>ベートーヴェンの「よろこびの歌」を、ピアノ、ベース、ドラムで約37秒演奏します。</p>
 <p class="sample-extension">編集用コードの拡張機能「音楽」</p>
 <div class="sample-actions">
 <a class="button primary" href="samples/02-ode-to-joy-beat.sb3" download aria-label="第九ビートの完成品（.sb3）">完成品 .sb3 <span aria-hidden="true">↓</span></a>
-<a class="button secondary" href="samples/02-ode-to-joy-beat.b2s" download aria-label="第九ビートの編集用コード（.b2s）">編集用 .b2s <span aria-hidden="true">↓</span></a>
-</div></article><article class="sample-card">
+</div>
+<details class="sample-code">
+<summary>コードを表示</summary>
+<div class="sample-actions">
+<button class="button secondary" type="button" data-copy-sample hidden>コードをコピー</button>
+<a class="button secondary" href="samples/02-ode-to-joy-beat.txt" download>テキストを保存 .txt <span aria-hidden="true">↓</span></a>
+</div>
+<p class="sample-copy-status" role="status"></p>
+<pre tabindex="0" aria-label="第九ビートのコード全文"><code>// 第九ビート・短縮版。元の譜面を4パートの数字列にまとめた版です。
+// Block2Botに貼り付ける前に、拡張「音楽」を追加してください。
+// 「検証」→「Scratchへ反映」→緑の旗。演奏は約37秒。
+
+scratch.script({x: 32, y: 36}, () =&gt; {
+  scratch.event_whenflagclicked({});
+  scratch.looks_show({});
+  scratch.motion_gotoxy({X: -80, Y: -48});
+  scratch.looks_setsizeto({SIZE: 87});
+  scratch.looks_cleargraphiceffects({});
+  scratch.sound_setvolumeto({VOLUME: 64});
+  scratch.music_setTempo({TEMPO: 120});
+  scratch.music_setInstrument({INSTRUMENT: &quot;1&quot;});
+  scratch.looks_say({MESSAGE: &quot;第九ビート  ｜  BEETHOVEN × DRUMS&quot;});
+  scratch.control_wait({DURATION: 0.7});
+  scratch.sensing_resettimer({});
+  scratch.event_broadcast({BROADCAST_INPUT: scratch.event_broadcast_menu({BROADCAST_OPTION: &quot;第九ビート 開演&quot;})});
+  scratch.control_wait_until({CONDITION: scratch.operator_gt({OPERAND1: scratch.sensing_timer({}), OPERAND2: 2.0})});
+  scratch.looks_say({MESSAGE: &quot;♫ よろこびの歌  ｜  ピアノ＋ベース＋ドラム&quot;});
+  scratch.control_repeat({TIMES: 16, SUBSTACK: () =&gt; {
+    scratch.looks_changeeffectby({EFFECT: &quot;COLOR&quot;, CHANGE: 15});
+    scratch.control_wait({DURATION: 2});
+  }});
+  scratch.control_wait_until({CONDITION: scratch.operator_gt({OPERAND1: scratch.sensing_timer({}), OPERAND2: 36.0})});
+  scratch.looks_cleargraphiceffects({});
+  scratch.looks_say({MESSAGE: &quot;FINALE  ｜  緑の旗でもう一度&quot;});
+});
+
+// メロディ。1組は「発音時刻3桁｜MIDI音番号2桁｜長さ3桁」。時刻の単位は1/8秒。
+scratch.script({x:460,y:36},()=&gt;{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:&quot;第九ビート 開演&quot;});
+  scratch.data_setvariableto({VARIABLE:&quot;旋i&quot;,VALUE:1});
+  scratch.data_setvariableto({VARIABLE:&quot;旋譜&quot;,VALUE:&quot;000720360036703600664070012670700166408202064082024650820286708203267082036650820406408204462082048600820526008205662082060640820646412307062041072621640806408208464082088650820926708209667082100650821046408210862082112600821166008212062082124640821286212313460041136601641446208214862082152640821566008216062082164640411666504116864082172600821766208218064041182650411846408218862082192600821966208220055164208640822126408221665082220670822246708222865082232640822366208224060082244600822486208225264082256621232626004126460164272720702767107028072175&quot;});
+  scratch.control_repeat({TIMES:69,SUBSTACK:()=&gt;{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})})}),NUM2:0.125})})});
+    scratch.music_playNoteForBeats({NOTE:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),NUM2:4}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})})}),BEATS:scratch.operator_divide({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),NUM2:5}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),NUM2:6}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;旋i&quot;}),NUM2:7}),STRING:scratch.data_variable({VARIABLE:&quot;旋譜&quot;})})}),NUM2:100})});
+    scratch.data_changevariableby({VARIABLE:&quot;旋i&quot;,VALUE:8});
+  }});
+});
+
+// ベース。1組は「発音時刻3桁｜MIDI音番号2桁｜長さ3桁」。時刻の単位は1/8秒。
+scratch.script({x:880,y:36},()=&gt;{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:&quot;第九ビート 開演&quot;});
+  scratch.data_setvariableto({VARIABLE:&quot;低i&quot;,VALUE:1});
+  scratch.data_setvariableto({VARIABLE:&quot;低譜&quot;,VALUE:&quot;00036150008431550164807002455070030600280324307004050070046550280484807005655070062600280644307007250070078550280804807008855070094600280964307010450070110550281124807012055070126600281284807013655070142600281444307015250070158550281604807016855070174600281764307018450070190550281924307020050070206550282084807021655070222600282244307023250070238550282404807024855070254600282564807026455070270600282724307528036175&quot;});
+  scratch.control_repeat({TIMES:52,SUBSTACK:()=&gt;{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:&quot;低i&quot;}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;低i&quot;}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;低i&quot;}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})})}),NUM2:0.125})})});
+    scratch.music_playNoteForBeats({NOTE:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;低i&quot;}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;低i&quot;}),NUM2:4}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})})}),BEATS:scratch.operator_divide({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;低i&quot;}),NUM2:5}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;低i&quot;}),NUM2:6}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;低i&quot;}),NUM2:7}),STRING:scratch.data_variable({VARIABLE:&quot;低譜&quot;})})}),NUM2:100})});
+    scratch.data_changevariableby({VARIABLE:&quot;低i&quot;,VALUE:8});
+  }});
+});
+
+// キックとスネア。1組は「発音時刻3桁｜ドラム番号1桁」。時刻の単位は1/8秒。
+scratch.script({x:1300,y:36},()=&gt;{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:&quot;第九ビート 開演&quot;});
+  scratch.data_setvariableto({VARIABLE:&quot;鼓i&quot;,VALUE:1});
+  scratch.data_setvariableto({VARIABLE:&quot;鼓譜&quot;,VALUE:&quot;00020041008201020121016202010242026202810322036104020422044104820521056205820601062106310642068107220742076108020841088209020921096210011042106210811122116112021222124112611271128213211362138214011442148115221542156116021641168217021721176218011842186218811901191119221961200220222041208221212162218222012242228123222342236124022441248225022521254125512562260126422662268127012711272227612802&quot;});
+  scratch.control_repeat({TIMES:98,SUBSTACK:()=&gt;{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:&quot;鼓i&quot;}),STRING:scratch.data_variable({VARIABLE:&quot;鼓譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;鼓i&quot;}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:&quot;鼓譜&quot;})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;鼓i&quot;}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:&quot;鼓譜&quot;})})}),NUM2:0.125})})});
+    scratch.music_playDrumForBeats({DRUM:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;鼓i&quot;}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:&quot;鼓譜&quot;})}),BEATS:0.16});
+    scratch.data_changevariableby({VARIABLE:&quot;鼓i&quot;,VALUE:4});
+  }});
+});
+
+// ハイハットとクラッシュ。1組は「発音時刻3桁｜ドラム番号1桁」。時刻の単位は1/8秒。
+scratch.script({x:1720,y:36},()=&gt;{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:&quot;第九ビート 開演&quot;});
+  scratch.data_setvariableto({VARIABLE:&quot;鈸i&quot;,VALUE:1});
+  scratch.data_setvariableto({VARIABLE:&quot;鈸譜&quot;,VALUE:&quot;000600260046006600860106012601450166018602060226024602660286030503260346036603860406042604460465048605060526054605660586060606250646066606860706072607460766078508060826084608660886090609260945096609861006102610461066108611051126114611661186120612261246126512861306132613461366138614061425144614661486150615261546156615851606162616461666168617061726174517661786180618261846186618861905192619461966198620062026204620652086210621262146216621862206222522462266228623062326234623662385240624262446246624862506252625452566258626062626264626662686270527242804&quot;});
+  scratch.control_repeat({TIMES:138,SUBSTACK:()=&gt;{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:&quot;鈸i&quot;}),STRING:scratch.data_variable({VARIABLE:&quot;鈸譜&quot;})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;鈸i&quot;}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:&quot;鈸譜&quot;})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;鈸i&quot;}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:&quot;鈸譜&quot;})})}),NUM2:0.125})})});
+    scratch.control_if_else({CONDITION:scratch.operator_equals({OPERAND1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;鈸i&quot;}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:&quot;鈸譜&quot;})}),OPERAND2:4}),SUBSTACK:()=&gt;{
+        scratch.music_playDrumForBeats({DRUM:&quot;4&quot;,BEATS:0.16});
+      },SUBSTACK2:()=&gt;{
+        scratch.music_playDrumForBeats({DRUM:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:&quot;鈸i&quot;}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:&quot;鈸譜&quot;})}),BEATS:0.12});
+      }});
+    scratch.data_changevariableby({VARIABLE:&quot;鈸i&quot;,VALUE:4});
+  }});
+});
+// 第九ビート：末尾
+</code></pre>
+</details>
+</article><article class="sample-card">
 <h3>NEON DUEL</h3><p>Spaceで始める2人対戦。青はW/S、桃は↑/↓で操作し、充電したパドルはZ/Mで加速ショット。先に5点で勝ちです。</p>
 <p class="sample-extension">編集用コードの拡張機能「ペン」</p>
 <div class="sample-actions">
 <a class="button primary" href="samples/03-neon-duel.sb3" download aria-label="NEON DUELの完成品（.sb3）">完成品 .sb3 <span aria-hidden="true">↓</span></a>
-<a class="button secondary" href="samples/03-neon-duel.b2s" download aria-label="NEON DUELの編集用コード（.b2s）">編集用 .b2s <span aria-hidden="true">↓</span></a>
-</div></article><article class="sample-card">
+</div>
+<details class="sample-code">
+<summary>コードを表示</summary>
+<div class="sample-actions">
+<button class="button secondary" type="button" data-copy-sample hidden>コードをコピー</button>
+<a class="button secondary" href="samples/03-neon-duel.txt" download>テキストを保存 .txt <span aria-hidden="true">↓</span></a>
+</div>
+<p class="sample-copy-status" role="status"></p>
+<pre tabindex="0" aria-label="NEON DUELのコード全文"><code>// NEON DUEL ｜ 1台で遊ぶ2人対戦
+// 拡張「ペン」を追加。Block2Botに貼り付け、緑の旗 → ステージをクリック → Space。
+// 青 W/S、桃 ↑/↓。打ち返す角度は当たった位置で決まり、先に5点で勝ち。
+// パドルは3回返すと白く光る。青 Z または桃 M を押しながら返すと加速ショット。
+
+scratch.script({x: 32, y: 36}, () =&gt; {
+  scratch.event_whenflagclicked({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -188, Y: 146});
+  scratch.looks_setsizeto({SIZE: 23});
+  scratch.looks_show({});
+  scratch.data_setvariableto({VARIABLE: &quot;開始待ち&quot;, VALUE: 1});
+  scratch.control_forever({SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;青の得点&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;桃の得点&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;青Y&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;桃Y&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;青の充電&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;桃の充電&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;球X&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;球Y&quot;, VALUE: 0});
+    scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: scratch.operator_multiply({NUM1: 6, NUM2: 1})});
+    scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: scratch.operator_multiply({NUM1: scratch.operator_random({FROM: 1, TO: 3}), NUM2: scratch.operator_subtract({NUM1: scratch.operator_multiply({NUM1: 2, NUM2: scratch.operator_random({FROM: 0, TO: 1})}), NUM2: 1})})});
+    scratch.data_deletealloflist({LIST: &quot;残像X&quot;});
+    scratch.data_deletealloflist({LIST: &quot;残像Y&quot;});
+    scratch.data_setvariableto({VARIABLE: &quot;試合フェーズ&quot;, VALUE: &quot;SERVE&quot;});
+    scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;コートを描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+    scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;開始待ち&quot;}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+      scratch.looks_say({MESSAGE: &quot;NEON DUEL  ｜  Spaceで開始  青 W/S・桃 ↑/↓&quot;});
+      scratch.control_wait_until({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;space&quot;})})});
+      scratch.control_wait_until({CONDITION: scratch.operator_not({OPERAND: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;space&quot;})})})});
+      scratch.data_setvariableto({VARIABLE: &quot;開始待ち&quot;, VALUE: 0});
+    }});
+    scratch.control_repeat_until({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;試合フェーズ&quot;}), OPERAND2: &quot;WIN&quot;}), SUBSTACK: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;試合フェーズ&quot;}), OPERAND2: &quot;SERVE&quot;}), SUBSTACK: () =&gt; {
+        scratch.looks_say({MESSAGE: scratch.operator_join({STRING1: &quot;サーブ  ｜  &quot;, STRING2: scratch.operator_join({STRING1: &quot;青 &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;青の得点&quot;}), STRING2: scratch.operator_join({STRING1: &quot;  :  &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;桃の得点&quot;}), STRING2: &quot; 桃  ｜  先に5点&quot;})})})})})});
+        scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;コートを描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+        scratch.control_wait({DURATION: 0.7});
+        scratch.data_setvariableto({VARIABLE: &quot;試合フェーズ&quot;, VALUE: &quot;RUN&quot;});
+        scratch.looks_say({MESSAGE: scratch.operator_join({STRING1: &quot;青 &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;青の得点&quot;}), STRING2: scratch.operator_join({STRING1: &quot;  :  &quot;, STRING2: scratch.operator_join({STRING1: scratch.data_variable({VARIABLE: &quot;桃の得点&quot;}), STRING2: &quot; 桃  ｜  先に5点&quot;})})})})});
+      }});
+      scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;操作と当たり判定&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+      scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;コートを描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+      scratch.control_wait({DURATION: 0.025});
+    }});
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;青の得点&quot;}), OPERAND2: 5}), SUBSTACK: () =&gt; {
+      scratch.looks_say({MESSAGE: &quot;青の勝ち！  Spaceで再戦&quot;});
+    }, SUBSTACK2: () =&gt; {
+      scratch.looks_say({MESSAGE: &quot;桃の勝ち！  Spaceで再戦&quot;});
+    }});
+    scratch.control_wait_until({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;space&quot;})})});
+    scratch.control_wait_until({CONDITION: scratch.operator_not({OPERAND: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;space&quot;})})})});
+  }});
+});
+
+scratch.script({x: 420, y: 330}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-420-330&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;操作と当たり判定&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-420-330&quot;:{&quot;id&quot;:&quot;proto-420-330&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;操作と当たり判定&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.control_if({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;w&quot;})}), SUBSTACK: () =&gt; {
+    scratch.data_changevariableby({VARIABLE: &quot;青Y&quot;, VALUE: 7});
+  }});
+  scratch.control_if({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;s&quot;})}), SUBSTACK: () =&gt; {
+    scratch.data_changevariableby({VARIABLE: &quot;青Y&quot;, VALUE: -7});
+  }});
+  scratch.control_if({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;up arrow&quot;})}), SUBSTACK: () =&gt; {
+    scratch.data_changevariableby({VARIABLE: &quot;桃Y&quot;, VALUE: 7});
+  }});
+  scratch.control_if({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;down arrow&quot;})}), SUBSTACK: () =&gt; {
+    scratch.data_changevariableby({VARIABLE: &quot;桃Y&quot;, VALUE: -7});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), OPERAND2: -100}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;青Y&quot;, VALUE: -100});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), OPERAND2: 100}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;青Y&quot;, VALUE: 100});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), OPERAND2: -100}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;桃Y&quot;, VALUE: -100});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), OPERAND2: 100}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;桃Y&quot;, VALUE: 100});
+  }});
+  scratch.data_addtolist({LIST: &quot;残像X&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;球X&quot;})});
+  scratch.data_addtolist({LIST: &quot;残像Y&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;球Y&quot;})});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_lengthoflist({LIST: &quot;残像X&quot;}), OPERAND2: 5}), SUBSTACK: () =&gt; {
+    scratch.data_deleteoflist({LIST: &quot;残像X&quot;, INDEX: 1});
+    scratch.data_deleteoflist({LIST: &quot;残像Y&quot;, INDEX: 1});
+  }});
+  scratch.data_changevariableby({VARIABLE: &quot;球X&quot;, VALUE: scratch.data_variable({VARIABLE: &quot;球VX&quot;})});
+  scratch.data_changevariableby({VARIABLE: &quot;球Y&quot;, VALUE: scratch.data_variable({VARIABLE: &quot;球VY&quot;})});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球Y&quot;}), OPERAND2: 122}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;球Y&quot;, VALUE: 122});
+    scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: scratch.operator_multiply({NUM1: scratch.data_variable({VARIABLE: &quot;球VY&quot;}), NUM2: -1})});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球Y&quot;}), OPERAND2: -122}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;球Y&quot;, VALUE: -122});
+    scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: scratch.operator_multiply({NUM1: scratch.data_variable({VARIABLE: &quot;球VY&quot;}), NUM2: -1})});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VX&quot;}), OPERAND2: 0}), OPERAND2: scratch.operator_and({OPERAND1: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球X&quot;}), OPERAND2: -186}), OPERAND2: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球X&quot;}), OPERAND2: -206})})}), SUBSTACK: () =&gt; {
+    scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.operator_mathop({OPERATOR: &quot;abs&quot;, NUM: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;球Y&quot;}), NUM2: scratch.data_variable({VARIABLE: &quot;青Y&quot;})})}), OPERAND2: 36}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;球X&quot;, VALUE: -186});
+      scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: scratch.operator_multiply({NUM1: 1, NUM2: scratch.operator_add({NUM1: scratch.operator_mathop({OPERATOR: &quot;abs&quot;, NUM: scratch.data_variable({VARIABLE: &quot;球VX&quot;})}), NUM2: 0.65})})});
+      scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: scratch.operator_add({NUM1: scratch.operator_multiply({NUM1: 0.45, NUM2: scratch.data_variable({VARIABLE: &quot;球VY&quot;})}), NUM2: scratch.operator_divide({NUM1: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;球Y&quot;}), NUM2: scratch.data_variable({VARIABLE: &quot;青Y&quot;})}), NUM2: 4})})});
+      scratch.control_if_else({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;青の充電&quot;}), OPERAND2: 3}), OPERAND2: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;z&quot;})})}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: scratch.operator_multiply({NUM1: 1, NUM2: 15})});
+        scratch.data_setvariableto({VARIABLE: &quot;青の充電&quot;, VALUE: 0});
+      }, SUBSTACK2: () =&gt; {
+        scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;青の充電&quot;}), OPERAND2: 3}), SUBSTACK: () =&gt; {
+          scratch.data_changevariableby({VARIABLE: &quot;青の充電&quot;, VALUE: 1});
+        }});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VX&quot;}), OPERAND2: -15}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: -15});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VX&quot;}), OPERAND2: 15}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: 15});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VY&quot;}), OPERAND2: -10}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: -10});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VY&quot;}), OPERAND2: 10}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: 10});
+      }});
+    }});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VX&quot;}), OPERAND2: 0}), OPERAND2: scratch.operator_and({OPERAND1: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球X&quot;}), OPERAND2: 186}), OPERAND2: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球X&quot;}), OPERAND2: 206})})}), SUBSTACK: () =&gt; {
+    scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.operator_mathop({OPERATOR: &quot;abs&quot;, NUM: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;球Y&quot;}), NUM2: scratch.data_variable({VARIABLE: &quot;桃Y&quot;})})}), OPERAND2: 36}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;球X&quot;, VALUE: 186});
+      scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: scratch.operator_multiply({NUM1: -1, NUM2: scratch.operator_add({NUM1: scratch.operator_mathop({OPERATOR: &quot;abs&quot;, NUM: scratch.data_variable({VARIABLE: &quot;球VX&quot;})}), NUM2: 0.65})})});
+      scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: scratch.operator_add({NUM1: scratch.operator_multiply({NUM1: 0.45, NUM2: scratch.data_variable({VARIABLE: &quot;球VY&quot;})}), NUM2: scratch.operator_divide({NUM1: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;球Y&quot;}), NUM2: scratch.data_variable({VARIABLE: &quot;桃Y&quot;})}), NUM2: 4})})});
+      scratch.control_if_else({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;桃の充電&quot;}), OPERAND2: 3}), OPERAND2: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;m&quot;})})}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: scratch.operator_multiply({NUM1: -1, NUM2: 15})});
+        scratch.data_setvariableto({VARIABLE: &quot;桃の充電&quot;, VALUE: 0});
+      }, SUBSTACK2: () =&gt; {
+        scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;桃の充電&quot;}), OPERAND2: 3}), SUBSTACK: () =&gt; {
+          scratch.data_changevariableby({VARIABLE: &quot;桃の充電&quot;, VALUE: 1});
+        }});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VX&quot;}), OPERAND2: -15}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: -15});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VX&quot;}), OPERAND2: 15}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: 15});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VY&quot;}), OPERAND2: -10}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: -10});
+      }});
+      scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球VY&quot;}), OPERAND2: 10}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: 10});
+      }});
+    }});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球X&quot;}), OPERAND2: -230}), SUBSTACK: () =&gt; {
+    scratch.data_changevariableby({VARIABLE: &quot;桃の得点&quot;, VALUE: 1});
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;桃の得点&quot;}), OPERAND2: 5}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;試合フェーズ&quot;, VALUE: &quot;WIN&quot;});
+    }, SUBSTACK2: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;球X&quot;, VALUE: 0});
+      scratch.data_setvariableto({VARIABLE: &quot;球Y&quot;, VALUE: 0});
+      scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: scratch.operator_multiply({NUM1: 6, NUM2: -1})});
+      scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: scratch.operator_multiply({NUM1: scratch.operator_random({FROM: 1, TO: 3}), NUM2: scratch.operator_subtract({NUM1: scratch.operator_multiply({NUM1: 2, NUM2: scratch.operator_random({FROM: 0, TO: 1})}), NUM2: 1})})});
+      scratch.data_deletealloflist({LIST: &quot;残像X&quot;});
+      scratch.data_deletealloflist({LIST: &quot;残像Y&quot;});
+      scratch.data_setvariableto({VARIABLE: &quot;試合フェーズ&quot;, VALUE: &quot;SERVE&quot;});
+    }});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;球X&quot;}), OPERAND2: 230}), SUBSTACK: () =&gt; {
+    scratch.data_changevariableby({VARIABLE: &quot;青の得点&quot;, VALUE: 1});
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;青の得点&quot;}), OPERAND2: 5}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;試合フェーズ&quot;, VALUE: &quot;WIN&quot;});
+    }, SUBSTACK2: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;球X&quot;, VALUE: 0});
+      scratch.data_setvariableto({VARIABLE: &quot;球Y&quot;, VALUE: 0});
+      scratch.data_setvariableto({VARIABLE: &quot;球VX&quot;, VALUE: scratch.operator_multiply({NUM1: 6, NUM2: 1})});
+      scratch.data_setvariableto({VARIABLE: &quot;球VY&quot;, VALUE: scratch.operator_multiply({NUM1: scratch.operator_random({FROM: 1, TO: 3}), NUM2: scratch.operator_subtract({NUM1: scratch.operator_multiply({NUM1: 2, NUM2: scratch.operator_random({FROM: 0, TO: 1})}), NUM2: 1})})});
+      scratch.data_deletealloflist({LIST: &quot;残像X&quot;});
+      scratch.data_deletealloflist({LIST: &quot;残像Y&quot;});
+      scratch.data_setvariableto({VARIABLE: &quot;試合フェーズ&quot;, VALUE: &quot;SERVE&quot;});
+    }});
+  }});
+});
+
+scratch.script({x: 950, y: 330}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-950-330&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;コートを描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-950-330&quot;:{&quot;id&quot;:&quot;proto-950-330&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;コートを描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.pen_clear({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#101830&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 62});
+  scratch.motion_gotoxy({X: -240, Y: -153});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -153});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: -92});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -92});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: -31});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -31});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 30});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 30});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 91});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 91});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 152});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 152});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#2B4163&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 3});
+  scratch.motion_gotoxy({X: -229, Y: 130});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 229, Y: 130});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -229, Y: -130});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 229, Y: -130});
+  scratch.pen_penUp({});
+  scratch.data_setvariableto({VARIABLE: &quot;残像番号&quot;, VALUE: -120});
+  scratch.control_repeat({TIMES: 13, SUBSTACK: () =&gt; {
+    scratch.motion_gotoxy({X: 0, Y: scratch.data_variable({VARIABLE: &quot;残像番号&quot;})});
+    scratch.pen_penDown({});
+    scratch.motion_gotoxy({X: 0, Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;残像番号&quot;}), NUM2: 6})});
+    scratch.pen_penUp({});
+    scratch.data_changevariableby({VARIABLE: &quot;残像番号&quot;, VALUE: 19});
+  }});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#53618B&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 2});
+  scratch.motion_gotoxy({X: -220, Y: -136});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -220, Y: 136});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 220, Y: -136});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 220, Y: 136});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#176883&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 23});
+  scratch.motion_gotoxy({X: -198, Y: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), NUM2: 27})});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -198, Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), NUM2: 27})});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#42E8FF&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 10});
+  scratch.motion_gotoxy({X: -198, Y: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), NUM2: 27})});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -198, Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), NUM2: 27})});
+  scratch.pen_penUp({});
+  scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;青の充電&quot;}), OPERAND2: 3}), SUBSTACK: () =&gt; {
+    scratch.pen_setPenColorToColor({COLOR: &quot;#FFFFFF&quot;});
+    scratch.pen_setPenSizeTo({SIZE: 5});
+    scratch.motion_gotoxy({X: -198, Y: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), NUM2: 24})});
+    scratch.pen_penDown({});
+    scratch.motion_gotoxy({X: -198, Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;青Y&quot;}), NUM2: 24})});
+    scratch.pen_penUp({});
+  }});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#70285F&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 23});
+  scratch.motion_gotoxy({X: 198, Y: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), NUM2: 27})});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 198, Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), NUM2: 27})});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#FF63C5&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 10});
+  scratch.motion_gotoxy({X: 198, Y: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), NUM2: 27})});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 198, Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), NUM2: 27})});
+  scratch.pen_penUp({});
+  scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;桃の充電&quot;}), OPERAND2: 3}), SUBSTACK: () =&gt; {
+    scratch.pen_setPenColorToColor({COLOR: &quot;#FFFFFF&quot;});
+    scratch.pen_setPenSizeTo({SIZE: 5});
+    scratch.motion_gotoxy({X: 198, Y: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), NUM2: 24})});
+    scratch.pen_penDown({});
+    scratch.motion_gotoxy({X: 198, Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;桃Y&quot;}), NUM2: 24})});
+    scratch.pen_penUp({});
+  }});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#375A99&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 6});
+  scratch.data_setvariableto({VARIABLE: &quot;残像番号&quot;, VALUE: 1});
+  scratch.control_repeat({TIMES: scratch.data_lengthoflist({LIST: &quot;残像X&quot;}), SUBSTACK: () =&gt; {
+    scratch.motion_gotoxy({X: scratch.data_itemoflist({LIST: &quot;残像X&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;残像番号&quot;})}), Y: scratch.data_itemoflist({LIST: &quot;残像Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;残像番号&quot;})})});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+    scratch.data_changevariableby({VARIABLE: &quot;残像番号&quot;, VALUE: 1});
+  }});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#576ADD&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 24});
+  scratch.motion_gotoxy({X: scratch.data_variable({VARIABLE: &quot;球X&quot;}), Y: scratch.data_variable({VARIABLE: &quot;球Y&quot;})});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#BDC8FF&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 14});
+  scratch.motion_gotoxy({X: scratch.data_variable({VARIABLE: &quot;球X&quot;}), Y: scratch.data_variable({VARIABLE: &quot;球Y&quot;})});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#FFFFFF&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 7});
+  scratch.motion_gotoxy({X: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;球X&quot;}), NUM2: 2}), Y: scratch.operator_add({NUM1: scratch.data_variable({VARIABLE: &quot;球Y&quot;}), NUM2: 2})});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.data_setvariableto({VARIABLE: &quot;残像番号&quot;, VALUE: 1});
+  scratch.control_repeat({TIMES: 5, SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;残像番号&quot;}), OPERAND2: scratch.data_variable({VARIABLE: &quot;青の得点&quot;})}), SUBSTACK: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#314467&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 7});
+    }, SUBSTACK2: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#42E8FF&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 7});
+    }});
+    scratch.motion_gotoxy({X: scratch.operator_multiply({NUM1: -1, NUM2: scratch.operator_add({NUM1: 11, NUM2: scratch.operator_multiply({NUM1: 12, NUM2: scratch.data_variable({VARIABLE: &quot;残像番号&quot;})})})}), Y: -149});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+    scratch.data_changevariableby({VARIABLE: &quot;残像番号&quot;, VALUE: 1});
+  }});
+  scratch.data_setvariableto({VARIABLE: &quot;残像番号&quot;, VALUE: 1});
+  scratch.control_repeat({TIMES: 5, SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;残像番号&quot;}), OPERAND2: scratch.data_variable({VARIABLE: &quot;桃の得点&quot;})}), SUBSTACK: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#314467&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 7});
+    }, SUBSTACK2: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#FF63C5&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 7});
+    }});
+    scratch.motion_gotoxy({X: scratch.operator_multiply({NUM1: 1, NUM2: scratch.operator_add({NUM1: 11, NUM2: scratch.operator_multiply({NUM1: 12, NUM2: scratch.data_variable({VARIABLE: &quot;残像番号&quot;})})})}), Y: -149});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+    scratch.data_changevariableby({VARIABLE: &quot;残像番号&quot;, VALUE: 1});
+  }});
+  scratch.motion_gotoxy({X: -188, Y: 146});
+});
+</code></pre>
+</details>
+</article><article class="sample-card">
 <h3>星空花火</h3><p>夜空をクリックした場所に打ち上げます。1〜3で花火の種類を切り替え、Spaceで7連発します。</p>
 <p class="sample-extension">編集用コードの拡張機能「ペン」</p>
 <div class="sample-actions">
 <a class="button primary" href="samples/04-starlight-fireworks.sb3" download aria-label="星空花火の完成品（.sb3）">完成品 .sb3 <span aria-hidden="true">↓</span></a>
-<a class="button secondary" href="samples/04-starlight-fireworks.b2s" download aria-label="星空花火の編集用コード（.b2s）">編集用 .b2s <span aria-hidden="true">↓</span></a>
-</div></article></div>
+</div>
+<details class="sample-code">
+<summary>コードを表示</summary>
+<div class="sample-actions">
+<button class="button secondary" type="button" data-copy-sample hidden>コードをコピー</button>
+<a class="button secondary" href="samples/04-starlight-fireworks.txt" download>テキストを保存 .txt <span aria-hidden="true">↓</span></a>
+</div>
+<p class="sample-copy-status" role="status"></p>
+<pre tabindex="0" aria-label="星空花火のコード全文"><code>// 星空花火 ｜ 舞台を操作できる夜空に変える
+// 拡張「ペン」を追加。Block2Botに貼り付け、緑の旗。ステージ内をクリックして打ち上げ。
+// 1は青い輪、2はピンクのハート、3は金のしだれ。Spaceで7連発。
+
+scratch.script({x: 32, y: 36}, () =&gt; {
+  scratch.event_whenflagclicked({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -185, Y: -148});
+  scratch.looks_setsizeto({SIZE: 23});
+  scratch.looks_show({});
+  scratch.data_deletealloflist({LIST: &quot;火花X&quot;});
+  scratch.data_deletealloflist({LIST: &quot;火花Y&quot;});
+  scratch.data_deletealloflist({LIST: &quot;火花VX&quot;});
+  scratch.data_deletealloflist({LIST: &quot;火花VY&quot;});
+  scratch.data_deletealloflist({LIST: &quot;寿命&quot;});
+  scratch.data_deletealloflist({LIST: &quot;花火の色&quot;});
+  scratch.data_setvariableto({VARIABLE: &quot;クリック中&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;スペース中&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;連発残り&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;発射間隔&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;花火の種類&quot;, VALUE: 1});
+  scratch.data_setvariableto({VARIABLE: &quot;目標X&quot;, VALUE: 0});
+  scratch.data_setvariableto({VARIABLE: &quot;目標Y&quot;, VALUE: 67});
+  scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットを飛ばす&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+  scratch.looks_say({MESSAGE: &quot;星空花火  ｜  クリック / 1–3 / Space&quot;});
+  scratch.control_forever({SUBSTACK: () =&gt; {
+    scratch.control_if({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;1&quot;})}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;花火の種類&quot;, VALUE: 1});
+    }});
+    scratch.control_if({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;2&quot;})}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;花火の種類&quot;, VALUE: 2});
+    }});
+    scratch.control_if({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;3&quot;})}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;花火の種類&quot;, VALUE: 3});
+    }});
+    scratch.control_if_else({CONDITION: scratch.sensing_keypressed({KEY_OPTION: scratch.sensing_keyoptions({KEY_OPTION: &quot;space&quot;})}), SUBSTACK: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;スペース中&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;連発残り&quot;, VALUE: 7});
+        scratch.data_setvariableto({VARIABLE: &quot;スペース中&quot;, VALUE: 1});
+      }});
+    }, SUBSTACK2: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;スペース中&quot;, VALUE: 0});
+    }});
+    scratch.control_if_else({CONDITION: scratch.sensing_mousedown({}), SUBSTACK: () =&gt; {
+      scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;クリック中&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;クリック中&quot;, VALUE: 1});
+        scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;発射中&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+          scratch.data_setvariableto({VARIABLE: &quot;目標X&quot;, VALUE: scratch.sensing_mousex({})});
+          scratch.data_setvariableto({VARIABLE: &quot;目標Y&quot;, VALUE: scratch.sensing_mousey({})});
+          scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットを飛ばす&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+        }});
+      }});
+    }, SUBSTACK2: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;クリック中&quot;, VALUE: 0});
+    }});
+    scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;発射間隔&quot;}), OPERAND2: 0}), SUBSTACK: () =&gt; {
+      scratch.data_changevariableby({VARIABLE: &quot;発射間隔&quot;, VALUE: -1});
+    }});
+    scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;発射中&quot;}), OPERAND2: 0}), OPERAND2: scratch.operator_and({OPERAND1: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;連発残り&quot;}), OPERAND2: 0}), OPERAND2: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;発射間隔&quot;}), OPERAND2: 0})})}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;花火の種類&quot;, VALUE: scratch.operator_add({NUM1: 1, NUM2: scratch.operator_mod({NUM1: scratch.data_variable({VARIABLE: &quot;連発残り&quot;}), NUM2: 3})})});
+      scratch.data_setvariableto({VARIABLE: &quot;目標X&quot;, VALUE: scratch.operator_random({FROM: -171, TO: 171})});
+      scratch.data_setvariableto({VARIABLE: &quot;目標Y&quot;, VALUE: scratch.operator_random({FROM: 36, TO: 102})});
+      scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットを飛ばす&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+      scratch.data_changevariableby({VARIABLE: &quot;連発残り&quot;, VALUE: -1});
+      scratch.data_setvariableto({VARIABLE: &quot;発射間隔&quot;, VALUE: 9});
+    }});
+    scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットと火花を進める&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+    scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;夜空を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+    scratch.control_wait({DURATION: 0.025});
+  }});
+});
+
+scratch.script({x: 450, y: 130}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-450-130&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットを飛ばす&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-450-130&quot;:{&quot;id&quot;:&quot;proto-450-130&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットを飛ばす&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;目標Y&quot;}), OPERAND2: -25}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;目標Y&quot;, VALUE: -25});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;目標Y&quot;}), OPERAND2: 113}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;目標Y&quot;, VALUE: 113});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;目標X&quot;}), OPERAND2: -211}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;目標X&quot;, VALUE: -211});
+  }});
+  scratch.control_if({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_variable({VARIABLE: &quot;目標X&quot;}), OPERAND2: 211}), SUBSTACK: () =&gt; {
+    scratch.data_setvariableto({VARIABLE: &quot;目標X&quot;, VALUE: 211});
+  }});
+  scratch.data_setvariableto({VARIABLE: &quot;ロケットX&quot;, VALUE: scratch.operator_multiply({NUM1: scratch.data_variable({VARIABLE: &quot;目標X&quot;}), NUM2: 0.48})});
+  scratch.data_setvariableto({VARIABLE: &quot;ロケットY&quot;, VALUE: -134});
+  scratch.data_setvariableto({VARIABLE: &quot;発射中&quot;, VALUE: 1});
+  scratch.data_setvariableto({VARIABLE: &quot;今回の種類&quot;, VALUE: scratch.data_variable({VARIABLE: &quot;花火の種類&quot;})});
+});
+
+scratch.script({x: 450, y: 420}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-450-420&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;火花を放つ&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-450-420&quot;:{&quot;id&quot;:&quot;proto-450-420&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;火花を放つ&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.data_setvariableto({VARIABLE: &quot;角度&quot;, VALUE: 0});
+  scratch.control_repeat({TIMES: 24, SUBSTACK: () =&gt; {
+    scratch.control_repeat_until({CONDITION: scratch.operator_lt({OPERAND1: scratch.data_lengthoflist({LIST: &quot;火花X&quot;}), OPERAND2: 84}), SUBSTACK: () =&gt; {
+      scratch.data_deleteoflist({LIST: &quot;火花X&quot;, INDEX: 1});
+      scratch.data_deleteoflist({LIST: &quot;火花Y&quot;, INDEX: 1});
+      scratch.data_deleteoflist({LIST: &quot;火花VX&quot;, INDEX: 1});
+      scratch.data_deleteoflist({LIST: &quot;火花VY&quot;, INDEX: 1});
+      scratch.data_deleteoflist({LIST: &quot;寿命&quot;, INDEX: 1});
+      scratch.data_deleteoflist({LIST: &quot;花火の色&quot;, INDEX: 1});
+    }});
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;今回の種類&quot;}), OPERAND2: 2}), SUBSTACK: () =&gt; {
+      scratch.data_addtolist({LIST: &quot;火花X&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;目標X&quot;})});
+      scratch.data_addtolist({LIST: &quot;火花Y&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;目標Y&quot;})});
+      scratch.data_addtolist({LIST: &quot;火花VX&quot;, ITEM: scratch.operator_multiply({NUM1: 4.9, NUM2: scratch.operator_multiply({NUM1: scratch.operator_mathop({OPERATOR: &quot;sin&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})}), NUM2: scratch.operator_multiply({NUM1: scratch.operator_mathop({OPERATOR: &quot;sin&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})}), NUM2: scratch.operator_mathop({OPERATOR: &quot;sin&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})})})});
+      scratch.data_addtolist({LIST: &quot;火花VY&quot;, ITEM: scratch.operator_multiply({NUM1: 0.31, NUM2: scratch.operator_subtract({NUM1: scratch.operator_subtract({NUM1: scratch.operator_subtract({NUM1: scratch.operator_multiply({NUM1: 13, NUM2: scratch.operator_mathop({OPERATOR: &quot;cos&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})})}), NUM2: scratch.operator_multiply({NUM1: 5, NUM2: scratch.operator_mathop({OPERATOR: &quot;cos&quot;, NUM: scratch.operator_multiply({NUM1: 2, NUM2: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})})}), NUM2: scratch.operator_multiply({NUM1: 2, NUM2: scratch.operator_mathop({OPERATOR: &quot;cos&quot;, NUM: scratch.operator_multiply({NUM1: 3, NUM2: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})})}), NUM2: scratch.operator_mathop({OPERATOR: &quot;cos&quot;, NUM: scratch.operator_multiply({NUM1: 4, NUM2: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})})})});
+      scratch.data_addtolist({LIST: &quot;寿命&quot;, ITEM: 31});
+      scratch.data_addtolist({LIST: &quot;花火の色&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;今回の種類&quot;})});
+    }, SUBSTACK2: () =&gt; {
+      scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;今回の種類&quot;}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;速さ&quot;, VALUE: scratch.operator_random({FROM: 37, TO: 52})});
+        scratch.data_addtolist({LIST: &quot;火花X&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;目標X&quot;})});
+        scratch.data_addtolist({LIST: &quot;火花Y&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;目標Y&quot;})});
+        scratch.data_addtolist({LIST: &quot;火花VX&quot;, ITEM: scratch.operator_multiply({NUM1: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;速さ&quot;}), NUM2: 10}), NUM2: scratch.operator_mathop({OPERATOR: &quot;sin&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})});
+        scratch.data_addtolist({LIST: &quot;火花VY&quot;, ITEM: scratch.operator_multiply({NUM1: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;速さ&quot;}), NUM2: 10}), NUM2: scratch.operator_mathop({OPERATOR: &quot;cos&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})});
+        scratch.data_addtolist({LIST: &quot;寿命&quot;, ITEM: 29});
+        scratch.data_addtolist({LIST: &quot;花火の色&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;今回の種類&quot;})});
+      }, SUBSTACK2: () =&gt; {
+        scratch.data_setvariableto({VARIABLE: &quot;速さ&quot;, VALUE: scratch.operator_random({FROM: 13, TO: 47})});
+        scratch.data_addtolist({LIST: &quot;火花X&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;目標X&quot;})});
+        scratch.data_addtolist({LIST: &quot;火花Y&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;目標Y&quot;})});
+        scratch.data_addtolist({LIST: &quot;火花VX&quot;, ITEM: scratch.operator_multiply({NUM1: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;速さ&quot;}), NUM2: 10}), NUM2: scratch.operator_mathop({OPERATOR: &quot;sin&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})});
+        scratch.data_addtolist({LIST: &quot;火花VY&quot;, ITEM: scratch.operator_add({NUM1: 1.3, NUM2: scratch.operator_multiply({NUM1: scratch.operator_divide({NUM1: scratch.data_variable({VARIABLE: &quot;速さ&quot;}), NUM2: 10}), NUM2: scratch.operator_mathop({OPERATOR: &quot;cos&quot;, NUM: scratch.data_variable({VARIABLE: &quot;角度&quot;})})})})});
+        scratch.data_addtolist({LIST: &quot;寿命&quot;, ITEM: 37});
+        scratch.data_addtolist({LIST: &quot;花火の色&quot;, ITEM: scratch.data_variable({VARIABLE: &quot;今回の種類&quot;})});
+      }});
+    }});
+    scratch.data_changevariableby({VARIABLE: &quot;角度&quot;, VALUE: 15});
+  }});
+});
+
+scratch.script({x: 960, y: 130}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-960-130&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットと火花を進める&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-960-130&quot;:{&quot;id&quot;:&quot;proto-960-130&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;ロケットと火花を進める&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;発射中&quot;}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+    scratch.data_changevariableby({VARIABLE: &quot;ロケットX&quot;, VALUE: scratch.operator_multiply({NUM1: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;目標X&quot;}), NUM2: scratch.data_variable({VARIABLE: &quot;ロケットX&quot;})}), NUM2: 0.28})});
+    scratch.data_changevariableby({VARIABLE: &quot;ロケットY&quot;, VALUE: 18});
+    scratch.control_if({CONDITION: scratch.operator_not({OPERAND: scratch.operator_lt({OPERAND1: scratch.data_variable({VARIABLE: &quot;ロケットY&quot;}), OPERAND2: scratch.data_variable({VARIABLE: &quot;目標Y&quot;})})}), SUBSTACK: () =&gt; {
+      scratch.data_setvariableto({VARIABLE: &quot;発射中&quot;, VALUE: 0});
+      scratch.procedures_call({}, {&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;火花を放つ&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}});
+    }});
+  }});
+  scratch.data_setvariableto({VARIABLE: &quot;火花番号&quot;, VALUE: scratch.data_lengthoflist({LIST: &quot;火花X&quot;})});
+  scratch.control_repeat({TIMES: scratch.data_lengthoflist({LIST: &quot;火花X&quot;}), SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_or({OPERAND1: scratch.operator_lt({OPERAND1: scratch.data_itemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: 1}), OPERAND2: scratch.operator_lt({OPERAND1: scratch.data_itemoflist({LIST: &quot;火花Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: -150})}), SUBSTACK: () =&gt; {
+      scratch.data_deleteoflist({LIST: &quot;火花X&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})});
+      scratch.data_deleteoflist({LIST: &quot;火花Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})});
+      scratch.data_deleteoflist({LIST: &quot;火花VX&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})});
+      scratch.data_deleteoflist({LIST: &quot;火花VY&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})});
+      scratch.data_deleteoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})});
+      scratch.data_deleteoflist({LIST: &quot;花火の色&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})});
+    }, SUBSTACK2: () =&gt; {
+      scratch.data_replaceitemoflist({LIST: &quot;火花X&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;}), ITEM: scratch.operator_add({NUM1: scratch.data_itemoflist({LIST: &quot;火花X&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: scratch.data_itemoflist({LIST: &quot;火花VX&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})})})});
+      scratch.data_replaceitemoflist({LIST: &quot;火花Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;}), ITEM: scratch.operator_add({NUM1: scratch.data_itemoflist({LIST: &quot;火花Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: scratch.data_itemoflist({LIST: &quot;火花VY&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})})})});
+      scratch.data_replaceitemoflist({LIST: &quot;火花VY&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;}), ITEM: scratch.operator_subtract({NUM1: scratch.data_itemoflist({LIST: &quot;火花VY&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: 0.12})});
+      scratch.data_replaceitemoflist({LIST: &quot;火花VX&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;}), ITEM: scratch.operator_multiply({NUM1: scratch.data_itemoflist({LIST: &quot;火花VX&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: 0.984})});
+      scratch.data_replaceitemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;}), ITEM: scratch.operator_subtract({NUM1: scratch.data_itemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: 1})});
+    }});
+    scratch.data_changevariableby({VARIABLE: &quot;火花番号&quot;, VALUE: -1});
+  }});
+});
+
+scratch.script({x: 1430, y: 130}, () =&gt; {
+  scratch.procedures_definition({custom_block: scratch.procedures_prototype({}, {&quot;id&quot;:&quot;proto-1430-130&quot;,&quot;shadow&quot;:true,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;夜空を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}})}, {&quot;shadows&quot;:{&quot;custom_block&quot;:{&quot;proto-1430-130&quot;:{&quot;id&quot;:&quot;proto-1430-130&quot;,&quot;opcode&quot;:&quot;procedures_prototype&quot;,&quot;inputs&quot;:{},&quot;fields&quot;:{},&quot;next&quot;:null,&quot;parent&quot;:null,&quot;shadow&quot;:true,&quot;topLevel&quot;:false,&quot;mutation&quot;:{&quot;tagName&quot;:&quot;mutation&quot;,&quot;children&quot;:[],&quot;proccode&quot;:&quot;夜空を描く&quot;,&quot;argumentids&quot;:&quot;[]&quot;,&quot;argumentnames&quot;:&quot;[]&quot;,&quot;argumentdefaults&quot;:&quot;[]&quot;,&quot;warp&quot;:&quot;true&quot;}}}}});
+  scratch.pen_clear({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#080F23&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 62});
+  scratch.motion_gotoxy({X: -240, Y: -153});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -153});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: -92});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -92});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: -31});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -31});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 30});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 30});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 91});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 91});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -240, Y: 152});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: 152});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#6279A6&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 3});
+  scratch.motion_gotoxy({X: -220, Y: 118});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -184, Y: 65});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -146, Y: 107});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -110, Y: 16});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -78, Y: 80});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -54, Y: 26});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -12, Y: 105});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 38, Y: 67});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 66, Y: 116});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 98, Y: 14});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 129, Y: 84});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 161, Y: 50});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 199, Y: 104});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 223, Y: 36});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -207, Y: -29});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 213, Y: -52});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#111D39&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 38});
+  scratch.motion_gotoxy({X: -240, Y: -158});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 240, Y: -158});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -224, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -224, Y: -119});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -197, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -197, Y: -103});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -169, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -169, Y: -124});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -137, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -137, Y: -111});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -105, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -105, Y: -125});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -77, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -77, Y: -140});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -40, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -40, Y: -120});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -10, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: -10, Y: -135});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 22, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 22, Y: -119});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 55, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 55, Y: -133});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 93, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 93, Y: -125});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 127, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 127, Y: -106});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 166, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 166, Y: -124});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 196, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 196, Y: -97});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 228, Y: -172});
+  scratch.pen_penDown({});
+  scratch.motion_gotoxy({X: 228, Y: -123});
+  scratch.pen_penUp({});
+  scratch.pen_setPenColorToColor({COLOR: &quot;#486488&quot;});
+  scratch.pen_setPenSizeTo({SIZE: 3});
+  scratch.motion_gotoxy({X: -222, Y: -133});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -194, Y: -113});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -202, Y: -129});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -138, Y: -121});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -143, Y: -140});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -101, Y: -138});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -39, Y: -132});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: -32, Y: -143});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 16, Y: -125});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 50, Y: -146});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 124, Y: -119});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 132, Y: -134});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 168, Y: -140});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 196, Y: -110});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 202, Y: -129});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.motion_gotoxy({X: 228, Y: -138});
+  scratch.pen_penDown({});
+  scratch.pen_penUp({});
+  scratch.control_if({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_variable({VARIABLE: &quot;発射中&quot;}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+    scratch.pen_setPenColorToColor({COLOR: &quot;#6657BB&quot;});
+    scratch.pen_setPenSizeTo({SIZE: 7});
+    scratch.motion_gotoxy({X: scratch.data_variable({VARIABLE: &quot;ロケットX&quot;}), Y: scratch.operator_subtract({NUM1: scratch.data_variable({VARIABLE: &quot;ロケットY&quot;}), NUM2: 20})});
+    scratch.pen_penDown({});
+    scratch.motion_gotoxy({X: scratch.data_variable({VARIABLE: &quot;ロケットX&quot;}), Y: scratch.data_variable({VARIABLE: &quot;ロケットY&quot;})});
+    scratch.pen_penUp({});
+    scratch.pen_setPenColorToColor({COLOR: &quot;#9EF8FF&quot;});
+    scratch.pen_setPenSizeTo({SIZE: 4});
+    scratch.motion_gotoxy({X: scratch.data_variable({VARIABLE: &quot;ロケットX&quot;}), Y: scratch.data_variable({VARIABLE: &quot;ロケットY&quot;})});
+    scratch.pen_penDown({});
+    scratch.pen_penUp({});
+  }});
+  scratch.data_setvariableto({VARIABLE: &quot;火花番号&quot;, VALUE: 1});
+  scratch.control_repeat({TIMES: scratch.data_lengthoflist({LIST: &quot;火花X&quot;}), SUBSTACK: () =&gt; {
+    scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_itemoflist({LIST: &quot;花火の色&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: 1}), SUBSTACK: () =&gt; {
+      scratch.control_if_else({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_itemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: 11}), SUBSTACK: () =&gt; {
+        scratch.pen_setPenColorToColor({COLOR: &quot;#65E8FF&quot;});
+      }, SUBSTACK2: () =&gt; {
+        scratch.pen_setPenColorToColor({COLOR: &quot;#235B94&quot;});
+      }});
+    }, SUBSTACK2: () =&gt; {
+      scratch.control_if_else({CONDITION: scratch.operator_equals({OPERAND1: scratch.data_itemoflist({LIST: &quot;花火の色&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: 2}), SUBSTACK: () =&gt; {
+        scratch.control_if_else({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_itemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: 11}), SUBSTACK: () =&gt; {
+          scratch.pen_setPenColorToColor({COLOR: &quot;#FF77BA&quot;});
+        }, SUBSTACK2: () =&gt; {
+          scratch.pen_setPenColorToColor({COLOR: &quot;#8E3E73&quot;});
+        }});
+      }, SUBSTACK2: () =&gt; {
+        scratch.control_if_else({CONDITION: scratch.operator_gt({OPERAND1: scratch.data_itemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: 11}), SUBSTACK: () =&gt; {
+          scratch.pen_setPenColorToColor({COLOR: &quot;#FFC957&quot;});
+        }, SUBSTACK2: () =&gt; {
+          scratch.pen_setPenColorToColor({COLOR: &quot;#805125&quot;});
+        }});
+      }});
+    }});
+    scratch.pen_setPenSizeTo({SIZE: 4});
+    scratch.motion_gotoxy({X: scratch.operator_subtract({NUM1: scratch.data_itemoflist({LIST: &quot;火花X&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: scratch.operator_multiply({NUM1: 1.45, NUM2: scratch.data_itemoflist({LIST: &quot;火花VX&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})})})}), Y: scratch.operator_subtract({NUM1: scratch.data_itemoflist({LIST: &quot;火花Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: scratch.operator_multiply({NUM1: 1.45, NUM2: scratch.data_itemoflist({LIST: &quot;火花VY&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})})})})});
+    scratch.pen_penDown({});
+    scratch.motion_gotoxy({X: scratch.data_itemoflist({LIST: &quot;火花X&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), Y: scratch.data_itemoflist({LIST: &quot;火花Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})})});
+    scratch.pen_penUp({});
+    scratch.control_if({CONDITION: scratch.operator_and({OPERAND1: scratch.operator_gt({OPERAND1: scratch.data_itemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), OPERAND2: 11}), OPERAND2: scratch.operator_equals({OPERAND1: scratch.operator_mod({NUM1: scratch.operator_add({NUM1: scratch.data_itemoflist({LIST: &quot;寿命&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), NUM2: 3}), OPERAND2: 0})}), SUBSTACK: () =&gt; {
+      scratch.pen_setPenColorToColor({COLOR: &quot;#FFFFFF&quot;});
+      scratch.pen_setPenSizeTo({SIZE: 3});
+      scratch.motion_gotoxy({X: scratch.data_itemoflist({LIST: &quot;火花X&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})}), Y: scratch.data_itemoflist({LIST: &quot;火花Y&quot;, INDEX: scratch.data_variable({VARIABLE: &quot;火花番号&quot;})})});
+      scratch.pen_penDown({});
+      scratch.pen_penUp({});
+    }});
+    scratch.data_changevariableby({VARIABLE: &quot;火花番号&quot;, VALUE: 1});
+  }});
+  scratch.motion_gotoxy({X: -185, Y: -148});
+});
+</code></pre>
+</details>
+</article></div>
 </section>
 <figure class="detail-media"><a class="zoom" href="../../assets/screenshots/block2script.webp" data-zoom><img src="../../assets/screenshots/block2script.webp" alt="ブロックと専用スクリプトの対応を表示したBlock2Scriptの検証画面" width="1440" height="900" fetchpriority=high decoding="async"><span>拡大表示 ↗</span></a><figcaption>既存の公開用ビルド検証資料。撮影日未記載。</figcaption></figure>
 <div class="detail-grid"><div>

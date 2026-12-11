@@ -81,7 +81,7 @@ def main():
             assert not errors, errors
             page.close()
 
-        page = browser.new_page(viewport={'width':390,'height':844})
+        page = browser.new_page(viewport={'width':390,'height':844}, permissions=['clipboard-read', 'clipboard-write'])
         for project in PROJECTS:
             response = page.goto(f'{url}projects/{project["id"]}/index.html')
             assert response.ok, response.status
@@ -100,7 +100,19 @@ def main():
             if project.get('samples'):
                 folder = ROOT / 'projects' / project['id'] / 'samples'
                 names = {project['samplesArchive']}
-                names.update(f'{sample["file"]}.{ext}' for sample in project['samples'] for ext in ('sb3', 'b2s'))
+                names.update(f'{sample["file"]}.{ext}' for sample in project['samples'] for ext in ('sb3', 'txt'))
+                for sample in project['samples']:
+                    card = page.locator('.sample-card').filter(has=page.get_by_role('heading', name=sample['title'], exact=True))
+                    code = card.locator('pre')
+                    expect(code).to_be_hidden()
+                    card.get_by_text('コードを表示', exact=True).click()
+                    expect(code).to_be_visible()
+                    expected = (folder / f'{sample["file"]}.txt').read_text()
+                    assert code.text_content() == expected
+                    card.get_by_role('button', name='コードをコピー').click()
+                    expect(card.get_by_role('status')).to_have_text('コードをコピーしました。')
+                    assert page.evaluate('navigator.clipboard.readText()') == expected
+                assert_layout(page)
                 downloads = page.locator('#samples a[download]')
                 expect(downloads).to_have_count(len(names))
                 for link in downloads.all():
@@ -115,7 +127,7 @@ def main():
         print(json.dumps({'viewports': VIEWPORTS, 'themes': ['light','dark'], 'project_pages': len(PROJECTS),
                           'checks': ['layout', 'image decoding', 'search', 'category and tag filters',
                                      'keyboard navigation', 'reset', 'theme persistence', 'image zoom',
-                                     'sample downloads']}, ensure_ascii=False))
+                                     'sample code display, clipboard and downloads']}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

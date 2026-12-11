@@ -184,20 +184,31 @@ def sample_downloads(p):
     if not samples:
         return ''
     cards = []
+    folder = ROOT / 'projects' / p['id'] / 'samples'
     for sample in samples:
         name = E(sample['file'])
         title = E(sample['title'])
+        source = E((folder / f'{sample["file"]}.txt').read_text(encoding='utf-8'))
         cards.append(f'''<article class="sample-card">
 <h3>{title}</h3><p>{E(sample['description'])}</p>
 <p class="sample-extension">編集用コードの拡張機能「{E(sample['extension'])}」</p>
 <div class="sample-actions">
 <a class="button primary" href="samples/{name}.sb3" download aria-label="{title}の完成品（.sb3）">完成品 .sb3 <span aria-hidden="true">↓</span></a>
-<a class="button secondary" href="samples/{name}.b2s" download aria-label="{title}の編集用コード（.b2s）">編集用 .b2s <span aria-hidden="true">↓</span></a>
-</div></article>''')
+</div>
+<details class="sample-code">
+<summary>コードを表示</summary>
+<div class="sample-actions">
+<button class="button secondary" type="button" data-copy-sample hidden>コードをコピー</button>
+<a class="button secondary" href="samples/{name}.txt" download>テキストを保存 .txt <span aria-hidden="true">↓</span></a>
+</div>
+<p class="sample-copy-status" role="status"></p>
+<pre tabindex="0" aria-label="{title}のコード全文"><code>{source}</code></pre>
+</details>
+</article>''')
     return f'''<section id="samples" class="detail-section samples" aria-labelledby="samples-title">
 <h2 id="samples-title">すぐ試せるサンプル{len(samples)}作品</h2>
 <p>完成品（.sb3）を保存し、Block2Scriptの「ファイル」→「コンピューターから読み込む」で開き、緑の旗を押します。キー操作の前にステージを一度クリックします。</p>
-<p>編集用コード（.b2s）を試すときは、新しい作品で拡張機能を追加し、Block2Botを選びます。「コードを開く」からファイルを選び、「検証」→「Scratchへ反映」を押します。</p>
+<p>コードを試すときは、「コードを表示」→「コードをコピー」を押します。Block2Scriptで新しい作品を開き、指定の拡張機能を追加してBlock2Botを選びます。右のScript欄に貼り付け、「検証」→「Scratchへ反映」を押します。</p>
 <div class="sample-actions">
 {external(p['demoUrl'], 'Block2Scriptを開く', 'button secondary')}
 <a class="button secondary" href="samples/{E(p['samplesArchive'])}" download>{len(samples)}作品をまとめて保存（ZIP） <span aria-hidden="true">↓</span></a>
