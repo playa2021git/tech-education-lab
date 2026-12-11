@@ -34,6 +34,33 @@
     "repositoryUrl": "https://github.com/playa2021git/block2script",
     "demoUrl": "https://playa2021git.github.io/block2script/",
     "demoStatus": "unverified",
+    "samples": [
+      {
+        "file": "01-neon-snake",
+        "title": "NEON SNAKE",
+        "description": "光る餌を食べると蛇が伸び、スピードが上がります。Spaceで開始・再戦し、矢印キーで操作します。",
+        "extension": "ペン"
+      },
+      {
+        "file": "02-ode-to-joy-beat",
+        "title": "第九ビート",
+        "description": "ベートーヴェンの「よろこびの歌」を、ピアノ、ベース、ドラムで約37秒演奏します。",
+        "extension": "音楽"
+      },
+      {
+        "file": "03-neon-duel",
+        "title": "NEON DUEL",
+        "description": "Spaceで始める2人対戦。青はW/S、桃は↑/↓で操作し、充電したパドルはZ/Mで加速ショット。先に5点で勝ちです。",
+        "extension": "ペン"
+      },
+      {
+        "file": "04-starlight-fireworks",
+        "title": "星空花火",
+        "description": "夜空をクリックした場所に打ち上げます。1〜3で花火の種類を切り替え、Spaceで7連発します。",
+        "extension": "ペン"
+      }
+    ],
+    "samplesArchive": "Block2Script-4-demos.zip",
     "relatedProjects": [
       "reinvent-lab",
       "prompt-maker",

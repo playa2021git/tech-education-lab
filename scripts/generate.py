@@ -113,11 +113,12 @@ def card(p, featured=False):
     data = '' if featured else f' data-search="{E(search)}" data-category="{E(p["category"])}" data-tags="{E(json.dumps(p["tags"], ensure_ascii=False))}"'
     status = f'<span class="status">{E(p["status"])}</span>' if p['status'] else ''
     media_label = f' aria-label="{E(p["title"])}の詳細"' if p["screenshot"] else ""
+    samples = f'<a class="detail-link" href="{url}#samples">サンプル{len(p["samples"])}作品</a>' if p.get('samples') else ''
     return f'''<article class="{style}"{data}>
 <a class="card-media" href="{url}"{media_label}>{preview(p)}</a>
 <div class="card-body"><div class="card-meta">{category(p)}{status}</div><h3><a href="{url}">{E(p['title'])}</a></h3>
 <p>{E(p['description'])}</p>{tags(p)}
-<div class="card-actions">{demo(p)}<a class="detail-link" href="{url}">詳しく見る <span aria-hidden="true">→</span></a>{external(p['repositoryUrl'], 'GitHub')}</div></div>
+<div class="card-actions">{demo(p)}<a class="detail-link" href="{url}">詳しく見る <span aria-hidden="true">→</span></a>{samples}{external(p['repositoryUrl'], 'GitHub')}</div></div>
 </article>'''
 
 
@@ -178,6 +179,34 @@ def listing(title, values):
     return f'<section class="detail-section"><h2>{title}</h2><ul>' + ''.join(f'<li>{E(v)}</li>' for v in values) + '</ul></section>'
 
 
+def sample_downloads(p):
+    samples = p.get('samples', [])
+    if not samples:
+        return ''
+    cards = []
+    for sample in samples:
+        name = E(sample['file'])
+        title = E(sample['title'])
+        cards.append(f'''<article class="sample-card">
+<h3>{title}</h3><p>{E(sample['description'])}</p>
+<p class="sample-extension">編集用コードの拡張機能「{E(sample['extension'])}」</p>
+<div class="sample-actions">
+<a class="button primary" href="samples/{name}.sb3" download aria-label="{title}の完成品（.sb3）">完成品 .sb3 <span aria-hidden="true">↓</span></a>
+<a class="button secondary" href="samples/{name}.b2s" download aria-label="{title}の編集用コード（.b2s）">編集用 .b2s <span aria-hidden="true">↓</span></a>
+</div></article>''')
+    return f'''<section id="samples" class="detail-section samples" aria-labelledby="samples-title">
+<h2 id="samples-title">すぐ試せるサンプル{len(samples)}作品</h2>
+<p>完成品（.sb3）を保存し、Block2Scriptの「ファイル」→「コンピューターから読み込む」で開き、緑の旗を押します。キー操作の前にステージを一度クリックします。</p>
+<p>編集用コード（.b2s）を試すときは、新しい作品で拡張機能を追加し、Block2Botを選びます。「コードを開く」からファイルを選び、「検証」→「Scratchへ反映」を押します。</p>
+<div class="sample-actions">
+{external(p['demoUrl'], 'Block2Scriptを開く', 'button secondary')}
+<a class="button secondary" href="samples/{E(p['samplesArchive'])}" download>{len(samples)}作品をまとめて保存（ZIP） <span aria-hidden="true">↓</span></a>
+</div>
+<div class="sample-grid">{''.join(cards)}</div>
+</section>
+'''
+
+
 def detail(p):
     prefix = '../../'
     shot = p['screenshot']
@@ -193,7 +222,7 @@ def detail(p):
 <nav class="breadcrumbs" aria-label="パンくずリスト"><a href="../../index.html#library">教材ライブラリ</a><span aria-hidden="true">/</span><span aria-current="page">{E(p['title'])}</span></nav>
 <div class="detail-intro"><p class="kicker">{E(p['subtitle'])}</p><div>{category(p)}</div><h1>{E(p['title'])}</h1><p class="lead">{E(p['description'])}</p>
 {tags(p)}<div class="hero-actions">{demo(p)}{external(p['repositoryUrl'], 'GitHubでソースを見る', 'button secondary')}</div></div>
-<figure class="detail-media">{media}<figcaption>{E(p['screenshotSource']['caption']) if shot else '教材画面の画像は未掲載です。'}</figcaption></figure>
+{sample_downloads(p)}<figure class="detail-media">{media}<figcaption>{E(p['screenshotSource']['caption']) if shot else '教材画面の画像は未掲載です。'}</figcaption></figure>
 <div class="detail-grid"><div>
 <section class="detail-section"><h2>教材の設計意図</h2><p>{E(p['background'])}</p></section>
 {listing('学習目標', p['learningObjectives'])}
