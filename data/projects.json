@@ -222,9 +222,7 @@
     "repositoryUrl": "https://github.com/playa2021git/digital-lab",
     "demoUrl": "https://playa2021git.github.io/digital-lab/",
     "demoStatus": "unverified",
-    "relatedProjects": [
-      "yolo-detector"
-    ],
+    "relatedProjects": [],
     "license": "MIT",
     "credits": [],
     "sourceReferences": [
@@ -821,60 +819,6 @@
       "caption": "ローカル再現：原作 川俣 純「立体グリグリ」、改変版 custom、CC BY 4.0。"
     },
     "background": "立体を回転して確認できる環境を用意し、正面・上面・側面からの見え方と紙面での表現を結び付ける。"
-  },
-  {
-    "id": "yolo-detector",
-    "title": "YOLOリアルタイム物体検出",
-    "subtitle": "COMPUTER VISION",
-    "description": "Chromebookのカメラで身近な物体を検出し、見え方や置き方を変えながら、画像認識の可能性と限界を考えます。",
-    "category": "情報の技術",
-    "tags": [
-      "AI",
-      "画像認識",
-      "YOLO",
-      "Chromebook"
-    ],
-    "featured": false,
-    "featuredOrder": null,
-    "displayOrder": 13,
-    "status": null,
-    "grade": "中学校技術科（学年は授業計画に応じて）",
-    "learningObjectives": [
-      "物体の見え方と認識結果の関係を、観察記録を基に説明できる。"
-    ],
-    "features": [
-      "ブラウザでのYOLO推論",
-      "カメラ映像への検出表示",
-      "日本語インターフェース"
-    ],
-    "lessonIdeas": [
-      "同じ物体を角度や明るさを変えて映し、認識結果を比較する。"
-    ],
-    "requirements": "対応ブラウザ・カメラ権限。モデルの読み込みとWeb環境はREADME参照。",
-    "limitations": "カメラに個人情報や生徒の顔を映さないよう、物品を用いた検証から始めてください。",
-    "repositoryUrl": "https://github.com/playa2021git/chromebook-yolo-object-detector-ja",
-    "demoUrl": "https://playa2021git.github.io/chromebook-yolo-object-detector-ja/",
-    "demoStatus": "unverified",
-    "relatedProjects": [
-      "digital-lab",
-      "sensor-quiz"
-    ],
-    "license": "MIT（コード）。モデル・ライブラリはTHIRD_PARTY_NOTICES.mdを参照。",
-    "credits": [
-      {
-        "label": "Nomi・モデルと依存ライブラリのクレジット",
-        "url": "https://github.com/playa2021git/chromebook-yolo-object-detector-ja/blob/8654744c861dbcd7e2ce397a526078c982b2c6d7/THIRD_PARTY_NOTICES.md"
-      }
-    ],
-    "sourceReferences": [
-      "https://github.com/playa2021git/chromebook-yolo-object-detector-ja/blob/8654744c861dbcd7e2ce397a526078c982b2c6d7/README.md"
-    ],
-    "lastVerified": "2026-12-11",
-    "commit": "8654744c861dbcd7e2ce397a526078c982b2c6d7",
-    "screenshot": null,
-    "screenshots": [],
-    "screenshotSource": null,
-    "background": "普段目にする画像認識を身近な物品で試し、見誤りや見落としが生じる条件を観察する。"
   },
   {
     "id": "sensor-quiz",
