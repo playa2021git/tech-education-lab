@@ -1,0 +1,80 @@
+// 第九ビート・短縮版。元の譜面を4パートの数字列にまとめた版です。
+// Block2Botに貼り付ける前に、拡張「音楽」を追加してください。
+// 「検証」→「Scratchへ反映」→緑の旗。演奏は約37秒。
+
+scratch.script({x: 32, y: 36}, () => {
+  scratch.event_whenflagclicked({});
+  scratch.looks_show({});
+  scratch.motion_gotoxy({X: -80, Y: -48});
+  scratch.looks_setsizeto({SIZE: 87});
+  scratch.looks_cleargraphiceffects({});
+  scratch.sound_setvolumeto({VOLUME: 64});
+  scratch.music_setTempo({TEMPO: 120});
+  scratch.music_setInstrument({INSTRUMENT: "1"});
+  scratch.looks_say({MESSAGE: "第九ビート  ｜  BEETHOVEN × DRUMS"});
+  scratch.control_wait({DURATION: 0.7});
+  scratch.sensing_resettimer({});
+  scratch.event_broadcast({BROADCAST_INPUT: scratch.event_broadcast_menu({BROADCAST_OPTION: "第九ビート 開演"})});
+  scratch.control_wait_until({CONDITION: scratch.operator_gt({OPERAND1: scratch.sensing_timer({}), OPERAND2: 2.0})});
+  scratch.looks_say({MESSAGE: "♫ よろこびの歌  ｜  ピアノ＋ベース＋ドラム"});
+  scratch.control_repeat({TIMES: 16, SUBSTACK: () => {
+    scratch.looks_changeeffectby({EFFECT: "COLOR", CHANGE: 15});
+    scratch.control_wait({DURATION: 2});
+  }});
+  scratch.control_wait_until({CONDITION: scratch.operator_gt({OPERAND1: scratch.sensing_timer({}), OPERAND2: 36.0})});
+  scratch.looks_cleargraphiceffects({});
+  scratch.looks_say({MESSAGE: "FINALE  ｜  緑の旗でもう一度"});
+});
+
+// メロディ。1組は「発音時刻3桁｜MIDI音番号2桁｜長さ3桁」。時刻の単位は1/8秒。
+scratch.script({x:460,y:36},()=>{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:"第九ビート 開演"});
+  scratch.data_setvariableto({VARIABLE:"旋i",VALUE:1});
+  scratch.data_setvariableto({VARIABLE:"旋譜",VALUE:"000720360036703600664070012670700166408202064082024650820286708203267082036650820406408204462082048600820526008205662082060640820646412307062041072621640806408208464082088650820926708209667082100650821046408210862082112600821166008212062082124640821286212313460041136601641446208214862082152640821566008216062082164640411666504116864082172600821766208218064041182650411846408218862082192600821966208220055164208640822126408221665082220670822246708222865082232640822366208224060082244600822486208225264082256621232626004126460164272720702767107028072175"});
+  scratch.control_repeat({TIMES:69,SUBSTACK:()=>{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:"旋i"}),STRING:scratch.data_variable({VARIABLE:"旋譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"旋i"}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:"旋譜"})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"旋i"}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:"旋譜"})})}),NUM2:0.125})})});
+    scratch.music_playNoteForBeats({NOTE:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"旋i"}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:"旋譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"旋i"}),NUM2:4}),STRING:scratch.data_variable({VARIABLE:"旋譜"})})}),BEATS:scratch.operator_divide({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"旋i"}),NUM2:5}),STRING:scratch.data_variable({VARIABLE:"旋譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"旋i"}),NUM2:6}),STRING:scratch.data_variable({VARIABLE:"旋譜"})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"旋i"}),NUM2:7}),STRING:scratch.data_variable({VARIABLE:"旋譜"})})}),NUM2:100})});
+    scratch.data_changevariableby({VARIABLE:"旋i",VALUE:8});
+  }});
+});
+
+// ベース。1組は「発音時刻3桁｜MIDI音番号2桁｜長さ3桁」。時刻の単位は1/8秒。
+scratch.script({x:880,y:36},()=>{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:"第九ビート 開演"});
+  scratch.data_setvariableto({VARIABLE:"低i",VALUE:1});
+  scratch.data_setvariableto({VARIABLE:"低譜",VALUE:"00036150008431550164807002455070030600280324307004050070046550280484807005655070062600280644307007250070078550280804807008855070094600280964307010450070110550281124807012055070126600281284807013655070142600281444307015250070158550281604807016855070174600281764307018450070190550281924307020050070206550282084807021655070222600282244307023250070238550282404807024855070254600282564807026455070270600282724307528036175"});
+  scratch.control_repeat({TIMES:52,SUBSTACK:()=>{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:"低i"}),STRING:scratch.data_variable({VARIABLE:"低譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"低i"}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:"低譜"})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"低i"}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:"低譜"})})}),NUM2:0.125})})});
+    scratch.music_playNoteForBeats({NOTE:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"低i"}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:"低譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"低i"}),NUM2:4}),STRING:scratch.data_variable({VARIABLE:"低譜"})})}),BEATS:scratch.operator_divide({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"低i"}),NUM2:5}),STRING:scratch.data_variable({VARIABLE:"低譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"低i"}),NUM2:6}),STRING:scratch.data_variable({VARIABLE:"低譜"})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"低i"}),NUM2:7}),STRING:scratch.data_variable({VARIABLE:"低譜"})})}),NUM2:100})});
+    scratch.data_changevariableby({VARIABLE:"低i",VALUE:8});
+  }});
+});
+
+// キックとスネア。1組は「発音時刻3桁｜ドラム番号1桁」。時刻の単位は1/8秒。
+scratch.script({x:1300,y:36},()=>{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:"第九ビート 開演"});
+  scratch.data_setvariableto({VARIABLE:"鼓i",VALUE:1});
+  scratch.data_setvariableto({VARIABLE:"鼓譜",VALUE:"00020041008201020121016202010242026202810322036104020422044104820521056205820601062106310642068107220742076108020841088209020921096210011042106210811122116112021222124112611271128213211362138214011442148115221542156116021641168217021721176218011842186218811901191119221961200220222041208221212162218222012242228123222342236124022441248225022521254125512562260126422662268127012711272227612802"});
+  scratch.control_repeat({TIMES:98,SUBSTACK:()=>{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:"鼓i"}),STRING:scratch.data_variable({VARIABLE:"鼓譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"鼓i"}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:"鼓譜"})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"鼓i"}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:"鼓譜"})})}),NUM2:0.125})})});
+    scratch.music_playDrumForBeats({DRUM:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"鼓i"}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:"鼓譜"})}),BEATS:0.16});
+    scratch.data_changevariableby({VARIABLE:"鼓i",VALUE:4});
+  }});
+});
+
+// ハイハットとクラッシュ。1組は「発音時刻3桁｜ドラム番号1桁」。時刻の単位は1/8秒。
+scratch.script({x:1720,y:36},()=>{
+  scratch.event_whenbroadcastreceived({BROADCAST_OPTION:"第九ビート 開演"});
+  scratch.data_setvariableto({VARIABLE:"鈸i",VALUE:1});
+  scratch.data_setvariableto({VARIABLE:"鈸譜",VALUE:"000600260046006600860106012601450166018602060226024602660286030503260346036603860406042604460465048605060526054605660586060606250646066606860706072607460766078508060826084608660886090609260945096609861006102610461066108611051126114611661186120612261246126512861306132613461366138614061425144614661486150615261546156615851606162616461666168617061726174517661786180618261846186618861905192619461966198620062026204620652086210621262146216621862206222522462266228623062326234623662385240624262446246624862506252625452566258626062626264626662686270527242804"});
+  scratch.control_repeat({TIMES:138,SUBSTACK:()=>{
+    scratch.control_wait_until({CONDITION:scratch.operator_gt({OPERAND1:scratch.sensing_timer({}),OPERAND2:scratch.operator_multiply({NUM1:scratch.operator_join({STRING1:scratch.operator_join({STRING1:scratch.operator_letter_of({LETTER:scratch.data_variable({VARIABLE:"鈸i"}),STRING:scratch.data_variable({VARIABLE:"鈸譜"})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"鈸i"}),NUM2:1}),STRING:scratch.data_variable({VARIABLE:"鈸譜"})})}),STRING2:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"鈸i"}),NUM2:2}),STRING:scratch.data_variable({VARIABLE:"鈸譜"})})}),NUM2:0.125})})});
+    scratch.control_if_else({CONDITION:scratch.operator_equals({OPERAND1:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"鈸i"}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:"鈸譜"})}),OPERAND2:4}),SUBSTACK:()=>{
+        scratch.music_playDrumForBeats({DRUM:"4",BEATS:0.16});
+      },SUBSTACK2:()=>{
+        scratch.music_playDrumForBeats({DRUM:scratch.operator_letter_of({LETTER:scratch.operator_add({NUM1:scratch.data_variable({VARIABLE:"鈸i"}),NUM2:3}),STRING:scratch.data_variable({VARIABLE:"鈸譜"})}),BEATS:0.12});
+      }});
+    scratch.data_changevariableby({VARIABLE:"鈸i",VALUE:4});
+  }});
+});
+// 第九ビート：末尾

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from generate import PROJECTS
+from generate import PROJECTS, ROOT
 
 VIEWPORTS = [(390, 844), (768, 1024), (1366, 768), (1920, 1080)]
 
@@ -97,9 +97,25 @@ def main():
                 expect(link).to_be_focused()
             if project['demoStatus'] == 'unverified':
                 expect(page.get_by_text('公開未確認', exact=True).first).to_be_visible()
+            if project.get('samples'):
+                folder = ROOT / 'projects' / project['id'] / 'samples'
+                names = {project['samplesArchive']}
+                names.update(f'{sample["file"]}.{ext}' for sample in project['samples'] for ext in ('sb3', 'b2s'))
+                downloads = page.locator('#samples a[download]')
+                expect(downloads).to_have_count(len(names))
+                for link in downloads.all():
+                    with page.expect_download() as pending:
+                        link.click()
+                    download = pending.value
+                    name = download.suggested_filename
+                    assert name in names, name
+                    assert download.path().read_bytes() == (folder / name).read_bytes(), name
+                    names.remove(name)
+                assert not names
         print(json.dumps({'viewports': VIEWPORTS, 'themes': ['light','dark'], 'project_pages': len(PROJECTS),
                           'checks': ['layout', 'image decoding', 'search', 'category and tag filters',
-                                     'keyboard navigation', 'reset', 'theme persistence', 'image zoom']}, ensure_ascii=False))
+                                     'keyboard navigation', 'reset', 'theme persistence', 'image zoom',
+                                     'sample downloads']}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
