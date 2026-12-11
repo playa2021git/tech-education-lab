@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chromebookのカメラで身近な物体を検出し、見え方や置き方を変えながら、画像認識の可能性と限界を考えます。">
+
+<title>YOLOリアルタイム物体検出 | TECH EDUCATION LAB</title>
+<link rel="canonical" href="https://playa2021git.github.io/tech-education-lab/projects/yolo-detector/">
+<link rel="icon" href="../../assets/branding/mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TECH EDUCATION LAB">
+<meta property="og:title" content="YOLOリアルタイム物体検出 | TECH EDUCATION LAB">
+<meta property="og:description" content="Chromebookのカメラで身近な物体を検出し、見え方や置き方を変えながら、画像認識の可能性と限界を考えます。">
+<meta property="og:url" content="https://playa2021git.github.io/tech-education-lab/projects/yolo-detector/">
+<meta property="og:image" content="https://playa2021git.github.io/tech-education-lab/assets/branding/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../../js/theme.js"></script>
+<link rel="stylesheet" href="../../css/site.css">
+<script type="module" src="../../js/app.js"></script>
+</head>
+<body id="home">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+<div class="shell header-inner">
+<a class="brand" href="../../index.html"><img src="../../assets/branding/mark.svg" alt="" width="36" height="36"><span>TECH EDUCATION<span class="brand-lab"> LAB</span></span></a>
+<nav id="main-nav" aria-label="メインナビゲーション"><a href="../../index.html#home">ホーム</a><a href="../../index.html#featured">代表教材</a><a href="../../index.html#library">教材ライブラリ</a><a href="../../index.html#practices">授業実践</a><a href="../../index.html#about">開発について</a><a class="mobile-github" href="https://github.com/playa2021git" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav>
+<div class="header-actions"><a class="github-link" href="https://github.com/playa2021git" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><button class="icon-button" type="button" id="theme" aria-label="配色を切り替える">◐</button><button class="icon-button menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">☰</span><span class="visually-hidden">メニュー</span></button></div>
+</div>
+</header>
+<main id="main">
+<div class="shell detail-page">
+<nav class="breadcrumbs" aria-label="パンくずリスト"><a href="../../index.html#library">教材ライブラリ</a><span aria-hidden="true">/</span><span aria-current="page">YOLOリアルタイム物体検出</span></nav>
+<div class="detail-intro"><p class="kicker">COMPUTER VISION</p><div><span class="category information">情報の技術</span></div><h1>YOLOリアルタイム物体検出</h1><p class="lead">Chromebookのカメラで身近な物体を検出し、見え方や置き方を変えながら、画像認識の可能性と限界を考えます。</p>
+<ul class="tags"><li>AI</li><li>画像認識</li><li>YOLO</li><li>Chromebook</li></ul><div class="hero-actions"><span class="availability"><i></i>公開未確認</span><a class="button secondary" href="https://github.com/playa2021git/chromebook-yolo-object-detector-ja" target="_blank" rel="noopener noreferrer">GitHubでソースを見る <span aria-hidden="true">↗</span></a></div></div>
+<figure class="detail-media"><div class="placeholder information"><img src="../../assets/branding/mark.svg" alt="" width="38" height="38"><strong>YOLOリアルタイム物体検出</strong><small>画面画像未掲載</small></div><figcaption>教材画面の画像は未掲載です。</figcaption></figure>
+<div class="detail-grid"><div>
+<section class="detail-section"><h2>教材の設計意図</h2><p>普段目にする画像認識を身近な物品で試し、見誤りや見落としが生じる条件を観察する。</p></section>
+<section class="detail-section"><h2>学習目標</h2><ul><li>物体の見え方と認識結果の関係を、観察記録を基に説明できる。</li></ul></section>
+<section class="detail-section"><h2>主な機能</h2><ul><li>ブラウザでのYOLO推論</li><li>カメラ映像への検出表示</li><li>日本語インターフェース</li></ul></section>
+<section class="detail-section"><h2>授業での活用提案</h2><ul><li>同じ物体を角度や明るさを変えて映し、認識結果を比較する。</li></ul></section>
+<section class="detail-section"><h2>関連教材</h2><ul class="related"><li><a href="../../projects/digital-lab/index.html">デジタル実験室 DIGITAL LAB <span aria-hidden="true">→</span></a></li><li><a href="../../projects/sensor-quiz/index.html">センサークイズ <span aria-hidden="true">→</span></a></li></ul></section>
+</div><aside class="detail-aside"><h2>利用ガイド</h2><dl><dt>対象と学習分野</dt><dd>中学校技術科（学年は授業計画に応じて）<br>情報の技術</dd><dt>必要な端末や機材</dt><dd>対応ブラウザ・カメラ権限。モデルの読み込みとWeb環境はREADME参照。</dd><dt>利用上の注意</dt><dd>カメラに個人情報や生徒の顔を映さないよう、物品を用いた検証から始めてください。</dd><dt>開発・公開状況</dt><dd>開発状況の明示なし<br>公開未確認<br>資料確認日：<time>2026-12-11</time></dd><dt>ライセンス</dt><dd>MIT（コード）。モデル・ライブラリはTHIRD_PARTY_NOTICES.mdを参照。</dd></dl>
+<h3>出典・クレジット</h3><ul><li><a class="" href="https://github.com/playa2021git/chromebook-yolo-object-detector-ja/blob/8654744c861dbcd7e2ce397a526078c982b2c6d7/README.md" target="_blank" rel="noopener noreferrer">README・教材情報 <span aria-hidden="true">↗</span></a></li><li><a class="" href="https://github.com/playa2021git/chromebook-yolo-object-detector-ja/blob/8654744c861dbcd7e2ce397a526078c982b2c6d7/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Nomi・モデルと依存ライブラリのクレジット <span aria-hidden="true">↗</span></a></li></ul></aside></div>
+</div></main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div><a class="brand" href="../../index.html"><img src="../../assets/branding/mark.svg" alt="" width="36" height="36">TECH EDUCATION LAB</a><p>中学校技術科 教材開発・授業実践ポータル</p></div>
+<nav aria-label="フッター"><a class="github-link" href="https://github.com/playa2021git" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="../../usage.html">教材の利用について</a><a href="../../usage.html#license">ライセンス</a><a href="../../usage.html#privacy">プライバシーポリシー</a><a class="" href="https://github.com/playa2021git/tech-education-lab/issues" target="_blank" rel="noopener noreferrer">不具合報告 <span aria-hidden="true">↗</span></a></nav>
+<p class="copyright">© Masaya Kondo <a href="#home">ページ上部へ ↑</a></p>
+</div></footer>
+</body></html>

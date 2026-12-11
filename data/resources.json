@@ -1,0 +1,68 @@
+[
+  {
+    "id": "reinvent-device-guide",
+    "title": "再発明デバイスガイド",
+    "description": "計測・制御の機材と接続を確認する制作ガイド。",
+    "repositoryUrl": "https://github.com/playa2021git/reinvent-device-guide",
+    "projects": [
+      "reinvent-lab",
+      "prompt-maker"
+    ]
+  },
+  {
+    "id": "pxt-mini-scales",
+    "title": "MakeCode用重量センサ拡張",
+    "description": "Mini Scalesの重量測定をmicro:bit V2のブロックで扱うMakeCode拡張。",
+    "repositoryUrl": "https://github.com/playa2021git/pxt-mini-scales",
+    "projects": [
+      "reinvent-lab"
+    ]
+  },
+  {
+    "id": "microbit-more-mini-scales",
+    "title": "Stretch3用重量センサ連携",
+    "description": "Mini ScalesとStretch3をMicrobit More経由で連携するブリッジ。",
+    "repositoryUrl": "https://github.com/playa2021git/microbit-more-mini-scales",
+    "projects": [
+      "reinvent-lab",
+      "block2script"
+    ]
+  },
+  {
+    "id": "microbit-more-unit-vibrator",
+    "title": "振動アクチュエータ制御",
+    "description": "Unit Vibratorの強さや振動パターンをStretch3から制御するブリッジ。",
+    "repositoryUrl": "https://github.com/playa2021git/microbit-more-unit-vibrator",
+    "projects": [
+      "reinvent-lab",
+      "block2script"
+    ]
+  },
+  {
+    "id": "xcratch-grove-mini-motor",
+    "title": "Xcratch用モーター制御拡張",
+    "description": "DRV8830を用いてXcratchからDCモーターの向き・速度を制御する拡張。",
+    "repositoryUrl": "https://github.com/playa2021git/xcratch-grove-mini-motor",
+    "projects": [
+      "reinvent-lab"
+    ]
+  },
+  {
+    "id": "Chromebook-Video-Recorder",
+    "title": "録画・録音支援ツール",
+    "description": "Chromebookでカメラとマイクを選択できる録画・録音ツール。",
+    "repositoryUrl": "https://github.com/playa2021git/Chromebook-Video-Recorder",
+    "projects": [
+      "reinvent-lab"
+    ]
+  },
+  {
+    "id": "sb3-changer",
+    "title": "StretchScript → .sb3 変換ツール",
+    "description": "StretchScriptをScratch 3.0・Stretch3で開く.sb3形式へ変換。",
+    "repositoryUrl": "https://github.com/playa2021git/sb3-changer",
+    "projects": [
+      "block2script"
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://playa2021git.github.io/tech-education-lab/sitemap.xml
