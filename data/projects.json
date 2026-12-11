@@ -38,7 +38,7 @@
       {
         "file": "01-neon-snake",
         "title": "NEON SNAKE",
-        "description": "光る餌を食べると蛇が伸び、スピードが上がります。Spaceで開始・再戦し、矢印キーで操作します。",
+        "description": "光る餌を食べると蛇が伸び、スピードが上がります。Spaceで開始・再戦し、矢印キーを一度押すと次のマスで曲がります。",
         "extension": "ペン"
       },
       {

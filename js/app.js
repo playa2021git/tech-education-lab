@@ -2,6 +2,26 @@ import { setupSearch } from './search.js';
 
 setupSearch();
 
+for (const button of document.querySelectorAll('[data-copy-sample]')) {
+  const details = button.closest('details');
+  const code = details.querySelector('code');
+  const status = details.querySelector('[role="status"]');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'コードをコピーしました。';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'コードを選択しました。キーボードやメニューでコピーできます。';
+    }
+  });
+}
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-nav');
 function setMenu(open) {
