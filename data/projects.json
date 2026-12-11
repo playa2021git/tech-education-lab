@@ -1,0 +1,992 @@
+[
+  {
+    "id": "block2script",
+    "title": "Block2Script",
+    "subtitle": "BLOCKS ⇄ SCRIPT",
+    "description": "ブロック型プログラムと専用スクリプトを行き来し、生成AIが提案したプログラムを読み解き、試しながら改良する学習環境。",
+    "category": "情報の技術",
+    "tags": [
+      "生成AI",
+      "プログラミング",
+      "計測・制御",
+      "micro:bit",
+      "Scratch",
+      "Stretch3"
+    ],
+    "featured": true,
+    "featuredOrder": 1,
+    "displayOrder": 1,
+    "status": "開発・検証版",
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "専用スクリプトとブロックの対応を示し、プログラムの動作を説明できる。"
+    ],
+    "features": [
+      "ブロックとBlock2Script Scriptの相互変換",
+      "対応する命令の確認",
+      "プロジェクトの保存・読み込み"
+    ],
+    "lessonIdeas": [
+      "生成された命令をブロックと照合し、意図した動作に修正する。"
+    ],
+    "requirements": "Chromebook等のブラウザ。計測・制御には構成に応じたmicro:bit等。",
+    "limitations": "Stretch3を基盤とする開発・Chromebook検証版。Scratch Foundation・MITの公式・公認製品ではありません。一般JavaScript実行環境や生成AI内蔵環境ではありません。",
+    "repositoryUrl": "https://github.com/playa2021git/block2script",
+    "demoUrl": "https://playa2021git.github.io/block2script/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "reinvent-lab",
+      "prompt-maker",
+      "sensor-quiz"
+    ],
+    "license": "AGPL-3.0-only。上流・第三者素材の条件はTHIRD_PARTY_NOTICES.mdを参照。",
+    "credits": [
+      {
+        "label": "基盤：Stretch3",
+        "url": "https://stretch3.github.io/"
+      },
+      {
+        "label": "上流・第三者素材",
+        "url": "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "label": "画像の出典（リポジトリ掲載画面）",
+        "url": "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/docs/permission-assets/03-script-to-block.png"
+      }
+    ],
+    "sourceReferences": [
+      "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "1f5de5fe6a85cd121178310c969f26665d0d7560",
+    "screenshot": {
+      "file": "assets/screenshots/block2script.webp",
+      "alt": "ブロックと専用スクリプトの対応を表示したBlock2Scriptの検証画面",
+      "width": 1440,
+      "height": 900,
+      "thumbnail": "assets/screenshots/block2script-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/block2script.webp",
+        "alt": "ブロックと専用スクリプトの対応を表示したBlock2Scriptの検証画面",
+        "width": 1440,
+        "height": 900,
+        "thumbnail": "assets/screenshots/block2script-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/docs/permission-assets/03-script-to-block.png",
+      "commit": "1f5de5fe6a85cd121178310c969f26665d0d7560",
+      "capturedDate": null,
+      "caption": "既存の公開用ビルド検証資料。撮影日未記載。"
+    },
+    "background": "ブロックが読みやすい学習者にも、生成AIが提案したテキストと実行結果を言葉で説明できるようにする。"
+  },
+  {
+    "id": "mokko-navi",
+    "title": "木工製作ナビ＋",
+    "subtitle": "DESIGN & MAKE",
+    "description": "12種類の作品から選び、3Dで形や収まりを確かめながら寸法を変更。設計に応じた加工図や製作の手引きを作成します。",
+    "category": "材料と加工の技術",
+    "tags": [
+      "3DCAD",
+      "製図",
+      "木材加工",
+      "設計・製作"
+    ],
+    "featured": true,
+    "featuredOrder": 2,
+    "displayOrder": 2,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "製作目的に合う寸法を選び、3D表示と加工図の対応を読める。"
+    ],
+    "features": [
+      "12作品のモデルと寸法調整",
+      "材料取り図・けがき図・釘位置図",
+      "製作の手引き"
+    ],
+    "lessonIdeas": [
+      "手描きの等角図と3D表示を比較し、収納物が収まる寸法を設計する。"
+    ],
+    "requirements": "ブラウザ。加工には木材・工具・安全指導が必要。",
+    "limitations": "加工精度、完成品の安全性・耐荷重を保証しません。実材と作業手順を教員が確認してください。",
+    "repositoryUrl": "https://github.com/playa2021git/mokko-navi-plus",
+    "demoUrl": "https://playa2021git.github.io/mokko-navi-plus/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "rittai-guriguri",
+      "materials-research"
+    ],
+    "license": "CC BY 4.0。Three.js等はTHIRD_PARTY_LICENSES.mdを参照。",
+    "credits": [
+      {
+        "label": "画像の出典（リポジトリ掲載画面）",
+        "url": "https://github.com/playa2021git/mokko-navi-plus/blob/680eeff82cce15b8ca1e3c2c84126660e9629ded/docs/3d-workspace.png"
+      }
+    ],
+    "sourceReferences": [
+      "https://github.com/playa2021git/mokko-navi-plus/blob/680eeff82cce15b8ca1e3c2c84126660e9629ded/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "680eeff82cce15b8ca1e3c2c84126660e9629ded",
+    "screenshot": {
+      "file": "assets/screenshots/mokko-navi.webp",
+      "alt": "棚の3Dモデル、板の寸法調整、材料取り図を表示した木工製作ナビ＋",
+      "width": 1440,
+      "height": 900,
+      "thumbnail": "assets/screenshots/mokko-navi-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/mokko-navi.webp",
+        "alt": "棚の3Dモデル、板の寸法調整、材料取り図を表示した木工製作ナビ＋",
+        "width": 1440,
+        "height": 900,
+        "thumbnail": "assets/screenshots/mokko-navi-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "https://github.com/playa2021git/mokko-navi-plus/blob/680eeff82cce15b8ca1e3c2c84126660e9629ded/docs/3d-workspace.png",
+      "commit": "680eeff82cce15b8ca1e3c2c84126660e9629ded",
+      "capturedDate": null,
+      "caption": "README掲載の作品例F。撮影日未記載。"
+    },
+    "background": "図面だけでは把握しにくい立体の形や部材の重なりを、実際の加工に入る前に検討できるようにする。"
+  },
+  {
+    "id": "digital-lab",
+    "title": "デジタル実験室 DIGITAL LAB",
+    "subtitle": "DIGITAL INFORMATION",
+    "description": "文字・画像・音声を操作し、情報のデジタル化を実験。画素やビット数などを変え、見え方やデータ量の変化を確かめます。",
+    "category": "情報の技術",
+    "tags": [
+      "画像",
+      "音声",
+      "データ",
+      "2進数",
+      "シミュレーション"
+    ],
+    "featured": true,
+    "featuredOrder": 3,
+    "displayOrder": 3,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "画素やビット数の変更が情報の表現や容量にどう影響するか説明できる。"
+    ],
+    "features": [
+      "2進数と文字コード",
+      "データ容量と単位",
+      "画像のデジタル化",
+      "文字のドット化",
+      "RGB・色数",
+      "音声のデジタル化",
+      "データ圧縮",
+      "アナログとデジタル"
+    ],
+    "lessonIdeas": [
+      "同じ画像の解像度や色数を変え、表現とデータ量の関係を説明する。"
+    ],
+    "requirements": "ブラウザ。音の比較には必要に応じてイヤホン。",
+    "limitations": "機能によって音声が再生されます。",
+    "repositoryUrl": "https://github.com/playa2021git/digital-lab",
+    "demoUrl": "https://playa2021git.github.io/digital-lab/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "yolo-detector"
+    ],
+    "license": "MIT",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/digital-lab/blob/4da53737fe87b17ebed0e395d5be8e6a3dde14ec/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "4da53737fe87b17ebed0e395d5be8e6a3dde14ec",
+    "screenshot": {
+      "file": "assets/screenshots/digital-lab.webp",
+      "alt": "RGBの赤・緑・青を調整し、色数を比較する実験画面",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/digital-lab-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/digital-lab.webp",
+        "alt": "RGBの赤・緑・青を調整し、色数を比較する実験画面",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/digital-lab-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/digital-lab/#rgb-color",
+      "commit": "4da53737fe87b17ebed0e395d5be8e6a3dde14ec",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：RGB・色数の実験。"
+    },
+    "background": "目に見えないビットや画素のまとまりを、操作前の予想と操作後の表示を結び付けて理解する。"
+  },
+  {
+    "id": "car-co2e",
+    "title": "くるまのCO₂e実験室",
+    "subtitle": "LIFE CYCLE ASSESSMENT",
+    "description": "走行距離・使用年数・電源構成を変え、電気自動車とガソリン車のライフサイクル排出量を比較する教材です。",
+    "category": "エネルギー変換の技術",
+    "tags": [
+      "環境・エネルギー",
+      "技術の評価",
+      "LCA",
+      "EV",
+      "シミュレーション"
+    ],
+    "featured": true,
+    "featuredOrder": 4,
+    "displayOrder": 4,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "公表値と推定値を区別し、条件を添えて車の排出量を比較できる。"
+    ],
+    "features": [
+      "車両と走行条件の設定",
+      "製造・走行の排出量の比較",
+      "出典と仮定の確認"
+    ],
+    "lessonIdeas": [
+      "電源構成を変え、どの条件で比較結果が変わるかを根拠とともに説明する。"
+    ],
+    "requirements": "ブラウザ。",
+    "limitations": "Volvoの製造部分には公表LCAを使用し、他車の製造には学習用推定モデルを使用。実製品の正確な環境負荷を保証するものではありません。",
+    "repositoryUrl": "https://github.com/playa2021git/EV-Life-Cycle-Assessment-Calculator",
+    "demoUrl": "https://playa2021git.github.io/EV-Life-Cycle-Assessment-Calculator/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "solar-power",
+      "home-power"
+    ],
+    "license": "MIT（コード）。データ・車両写真はLICENSE-NOTES.mdを参照。",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/EV-Life-Cycle-Assessment-Calculator/blob/8cf642d419206e1a0ecf33251a67325f723ff1d4/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "8cf642d419206e1a0ecf33251a67325f723ff1d4",
+    "screenshot": {
+      "file": "assets/screenshots/car-co2e.webp",
+      "alt": "ガソリン車とEVの排出量比較グラフと結果表示",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/car-co2e-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/car-co2e.webp",
+        "alt": "ガソリン車とEVの排出量比較グラフと結果表示",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/car-co2e-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/EV-Life-Cycle-Assessment-Calculator/#results",
+      "commit": "8cf642d419206e1a0ecf33251a67325f723ff1d4",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：既定条件の比較結果。車両写真のない範囲。"
+    },
+    "background": "車の環境負荷を走行時だけで捉えず、製造と使用を含む比較で、判断の根拠となる条件を探る。"
+  },
+  {
+    "id": "reinvent-lab",
+    "title": "RE:INVENT LAB — 再発明",
+    "subtitle": "TECHNOLOGY & PROBLEM SOLVING",
+    "description": "生活の中にある製品や困りごとから出発し、センサとプログラムを組み合わせた解決策を構想・試作するための制作ガイド。",
+    "category": "情報の技術",
+    "tags": [
+      "生成AI",
+      "プログラミング",
+      "問題解決",
+      "計測・制御",
+      "micro:bit"
+    ],
+    "featured": true,
+    "featuredOrder": 5,
+    "displayOrder": 5,
+    "status": "制作マニュアルのモックアップ",
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "生活上の課題を入力・処理・出力で表し、試作で仮説を検証できる。"
+    ],
+    "features": [
+      "製品の仕組みの分析",
+      "構想・試作・検証の制作マニュアル",
+      "関連する計測・制御教材"
+    ],
+    "lessonIdeas": [
+      "身近な製品を分析し、課題に合わせて動作条件を決め、試作を改良する。"
+    ],
+    "requirements": "ブラウザ。試作にはmicro:bit、用途に応じたセンサ・出力装置。",
+    "limitations": "ソース上では制作マニュアルのモックアップ。活動の実施・成果を示す情報ではありません。",
+    "repositoryUrl": "https://github.com/playa2021git/reinvent-manual",
+    "demoUrl": "https://playa2021git.github.io/reinvent-manual/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "block2script",
+      "prompt-maker",
+      "sensor-quiz"
+    ],
+    "license": "MIT",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/reinvent-manual/blob/283f0845eebf0c23538012235c18c0703bf2289a/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "283f0845eebf0c23538012235c18c0703bf2289a",
+    "screenshot": {
+      "file": "assets/screenshots/reinvent-lab.webp",
+      "alt": "明るさを用いた製品のしくみを段階ごとに示す教材画面",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/reinvent-lab-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/reinvent-lab.webp",
+        "alt": "明るさを用いた製品のしくみを段階ごとに示す教材画面",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/reinvent-lab-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/reinvent-manual/#workbench",
+      "commit": "283f0845eebf0c23538012235c18c0703bf2289a",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：明るさによる通知の例。"
+    },
+    "background": "身近な不便を具体的な入力・処理・出力に分解し、手持ちの機材で検証できる課題として表現する。"
+  },
+  {
+    "id": "prompt-maker",
+    "title": "Block2Script プロンプトメーカー",
+    "subtitle": "PROMPT DESIGN",
+    "description": "作品の目的から、使うセンサ・AI・アクチュエータと動作条件を整理し、生成AIに渡す指示文を組み立てます。",
+    "category": "情報の技術",
+    "tags": [
+      "生成AI",
+      "計測・制御",
+      "プログラミング",
+      "micro:bit"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 6,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "目的と動作条件を整理し、生成AIへの指示文として表現できる。"
+    ],
+    "features": [
+      "装置と接続端子の設定",
+      "AIのClassと動作条件",
+      "指示文の生成"
+    ],
+    "lessonIdeas": [
+      "仕様を言葉にして指示文を作り、生成結果と見比べて指示を改善する。"
+    ],
+    "requirements": "ブラウザ。生成AIの利用は別途。",
+    "limitations": "生成されたコードは動作や安全性を検証してから使用してください。",
+    "repositoryUrl": "https://github.com/playa2021git/block2script-prompt-builder",
+    "demoUrl": "https://playa2021git.github.io/block2script-prompt-builder/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "block2script",
+      "reinvent-lab"
+    ],
+    "license": "明示された包括ライセンスは未確認",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/block2script-prompt-builder/blob/0887547010d2a54c8533dede2bf6f0484c4a4423/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "0887547010d2a54c8533dede2bf6f0484c4a4423",
+    "screenshot": null,
+    "screenshots": [],
+    "screenshotSource": null,
+    "background": "動作仕様を言葉にし、使う装置や開始・停止条件を確認してから生成AIに提示する。"
+  },
+  {
+    "id": "rivet-shift",
+    "title": "RIVET SHIFT",
+    "subtitle": "BRIDGE DESIGN",
+    "description": "部材を組み合わせて橋を架け、車が通るときの荷重を観察。崩れた箇所や部材の配置から構造を改良する物理パズルです。",
+    "category": "材料と加工の技術",
+    "tags": [
+      "構造",
+      "シミュレーション",
+      "ゲーム型学習",
+      "技術の評価"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 7,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "部材配置と荷重の分散の関係を、試行の結果を使って説明できる。"
+    ],
+    "features": [
+      "ステージ選択",
+      "橋の補強と荷重の観察",
+      "車の通過による検証"
+    ],
+    "lessonIdeas": [
+      "同じ部材数で配置を変え、どのように荷重を分散できるかを説明する。"
+    ],
+    "requirements": "ブラウザ。3D描画に対応した端末。",
+    "limitations": "教育用の簡易シミュレーション。実際の構造設計には使用できません。",
+    "repositoryUrl": "https://github.com/playa2021git/rivet-shift",
+    "demoUrl": "https://playa2021git.github.io/rivet-shift/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "earthquake-sim"
+    ],
+    "license": "教材本体は未確認。同梱Three.jsはMIT。",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/rivet-shift/blob/c95a1bc80397c5b244956c2bd340fdc7ddfdb061/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "c95a1bc80397c5b244956c2bd340fdc7ddfdb061",
+    "screenshot": null,
+    "screenshots": [],
+    "screenshotSource": null,
+    "background": "部材をどこに足すかという設計上の選択と、車が通るときの結果を観察でつなげる。"
+  },
+  {
+    "id": "home-power",
+    "title": "おうちの電気シミュレーター",
+    "subtitle": "ELECTRICAL ENERGY",
+    "description": "家電のスイッチを操作し、同時使用で変わる消費電力やブレーカーの働き、使用時間と電気料金の関係を確かめます。",
+    "category": "エネルギー変換の技術",
+    "tags": [
+      "環境・エネルギー",
+      "電気安全",
+      "シミュレーション",
+      "電力"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 8,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "電力、電力量、ブレーカーが作動する条件を区別して説明できる。"
+    ],
+    "features": [
+      "家電のON/OFF",
+      "契約・部屋のブレーカー",
+      "電力量と電気料金"
+    ],
+    "lessonIdeas": [
+      "ブレーカーが作動する条件を予想し、家電の組み合わせを変えて確かめる。"
+    ],
+    "requirements": "ブラウザ。",
+    "limitations": "表示値は学習用です。実際の契約・設備や料金は個別に確認してください。",
+    "repositoryUrl": "https://github.com/playa2021git/Home-Power-Simulator",
+    "demoUrl": "https://playa2021git.github.io/Home-Power-Simulator/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "solar-power",
+      "car-co2e"
+    ],
+    "license": "MIT",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/Home-Power-Simulator/blob/29f39bcfe74ee8dad4a299b44589df54c07ce5f7/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "29f39bcfe74ee8dad4a299b44589df54c07ce5f7",
+    "screenshot": {
+      "file": "assets/screenshots/home-power.webp",
+      "alt": "家電を操作できる家の間取りとブレーカー・電力の表示",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/home-power-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/home-power.webp",
+        "alt": "家電を操作できる家の間取りとブレーカー・電力の表示",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/home-power-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/Home-Power-Simulator/",
+      "commit": "29f39bcfe74ee8dad4a299b44589df54c07ce5f7",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：家電操作パネル。"
+    },
+    "background": "家庭の電力制限を身近な家電の組み合わせから考え、電力と電力量の違いを見つける。"
+  },
+  {
+    "id": "solar-power",
+    "title": "太陽光発電シミュレーター",
+    "subtitle": "SOLAR POWER",
+    "description": "地図上でパネルの設置範囲を指定し、面積・設備容量・年間発電量や費用、経済性の関係を概算できます。",
+    "category": "エネルギー変換の技術",
+    "tags": [
+      "環境・エネルギー",
+      "シミュレーション",
+      "技術の評価",
+      "再生可能エネルギー"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 9,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "設置面積と発電量、事業費の関係を、推定の条件を示して説明できる。"
+    ],
+    "features": [
+      "地図上のエリア指定",
+      "面積と発電量の推定",
+      "設置費用・回収年数の概算"
+    ],
+    "lessonIdeas": [
+      "候補地や面積を変え、発電量以外に検討すべき条件を挙げる。"
+    ],
+    "requirements": "ブラウザと地図・外部ライブラリへの通信。",
+    "limitations": "概算モデルです。導入判断には現地の条件や事業者の見積もりが必要です。",
+    "repositoryUrl": "https://github.com/playa2021git/solar-area-power-simulator",
+    "demoUrl": "https://playa2021git.github.io/solar-area-power-simulator/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "home-power",
+      "car-co2e"
+    ],
+    "license": "MIT。地図・外部ライブラリはそれぞれの利用条件に従う。",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/solar-area-power-simulator/blob/d5431d5adaf898d700798371604f133fb5f86e16/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "d5431d5adaf898d700798371604f133fb5f86e16",
+    "screenshot": null,
+    "screenshots": [],
+    "screenshotSource": null,
+    "background": "土地の広さと設備の規模、発電量や費用を一つの計画として結び付ける。"
+  },
+  {
+    "id": "earthquake-sim",
+    "title": "日本家屋耐震シミュレーター",
+    "subtitle": "STRUCTURAL SYSTEMS",
+    "description": "前後面・左右面の筋交いを配置し、地震時の軸組の揺れ方を3Dで観察します。補強の位置や向きを比較できます。",
+    "category": "材料と加工の技術",
+    "tags": [
+      "構造",
+      "シミュレーション",
+      "筋交い",
+      "3D"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 10,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "筋交いの配置による揺れ方の違いを観察し、比較できる。"
+    ],
+    "features": [
+      "2D筋交いエディタ",
+      "3Dの地震シミュレーション",
+      "補強の配置・種類を比較"
+    ],
+    "lessonIdeas": [
+      "筋交いの数をそろえて配置を変え、揺れ方の違いを観察する。"
+    ],
+    "requirements": "ブラウザ。",
+    "limitations": "教育用の疑似物理モデル。耐震診断・構造計算には使用できません。",
+    "repositoryUrl": "https://github.com/playa2021git/japanese-house-earthquake-sim",
+    "demoUrl": "https://playa2021git.github.io/japanese-house-earthquake-sim/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "rivet-shift"
+    ],
+    "license": "MIT",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/japanese-house-earthquake-sim/blob/b3fbfb6df832448c0763f4ad7ba14ccbb69cb14c/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "b3fbfb6df832448c0763f4ad7ba14ccbb69cb14c",
+    "screenshot": {
+      "file": "assets/screenshots/earthquake-sim.webp",
+      "alt": "筋交いの編集パネルと木造軸組の立体表示",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/earthquake-sim-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/earthquake-sim.webp",
+        "alt": "筋交いの編集パネルと木造軸組の立体表示",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/earthquake-sim-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/japanese-house-earthquake-sim/",
+      "commit": "b3fbfb6df832448c0763f4ad7ba14ccbb69cb14c",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：初期状態の筋交いエディタと3D家屋。"
+    },
+    "background": "筋交いの置き方と揺れの関係を、軸組をいくつかの角度から見ながら比較する。"
+  },
+  {
+    "id": "gear-speed",
+    "title": "歯車回転速度シミュレーター",
+    "subtitle": "POWER TRANSMISSION",
+    "description": "駆動側と被動側の歯数や回転速度を変え、歯車とチェーンの増速・減速や回転方向の違いを3Dで確かめます。",
+    "category": "エネルギー変換の技術",
+    "tags": [
+      "歯車",
+      "機構",
+      "シミュレーション",
+      "3D",
+      "動力伝達",
+      "gear"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 11,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "歯数比と回転数・方向の関係を説明できる。"
+    ],
+    "features": [
+      "歯数・駆動回転数の変更",
+      "歯車とチェーンの伝達",
+      "回転比と回転方向の表示"
+    ],
+    "lessonIdeas": [
+      "歯数比から結果を予測し、伝達方式を変えて確かめる。"
+    ],
+    "requirements": "ブラウザとThree.jsを読み込む通信。",
+    "limitations": "回転比を学ぶモデルです。実機の強度や動作条件は別途検討してください。",
+    "repositoryUrl": "https://github.com/playa2021git/GearSpeedSimulator",
+    "demoUrl": "https://playa2021git.github.io/GearSpeedSimulator/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "home-power"
+    ],
+    "license": "MIT。描画にThree.jsを使用。",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/GearSpeedSimulator/blob/06a7a2a3a8d19c199aa9d9e9ab5dbd5398e37cc2/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "06a7a2a3a8d19c199aa9d9e9ab5dbd5398e37cc2",
+    "screenshot": {
+      "file": "assets/screenshots/gear-speed.webp",
+      "alt": "4枚の歯車と歯数の調整パネル、回転数の表",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/gear-speed-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/gear-speed.webp",
+        "alt": "4枚の歯車と歯数の調整パネル、回転数の表",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/gear-speed-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/GearSpeedSimulator/",
+      "commit": "06a7a2a3a8d19c199aa9d9e9ab5dbd5398e37cc2",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：歯車を4枚に設定。"
+    },
+    "background": "歯数の比を計算する活動と、歯車やチェーンの実際の回転方向を結び付ける。"
+  },
+  {
+    "id": "rittai-guriguri",
+    "title": "立体グリグリ custom",
+    "subtitle": "ENGINEERING DRAWING",
+    "description": "川俣純先生の「立体グリグリ」を基に、立体を回転させ、寸法を読み取り、等角図と正投影図の関係を考えます。",
+    "category": "材料と加工の技術",
+    "tags": [
+      "製図",
+      "等角図",
+      "正投影図",
+      "3D",
+      "3Dプリンタ"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 12,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "一つの立体を等角図と正投影図で表し、対応する辺と寸法を示せる。"
+    ],
+    "features": [
+      "立体の回転と観察",
+      "等角図・正投影図",
+      "寸法線と目盛り"
+    ],
+    "lessonIdeas": [
+      "画面で寸法を確認し、紙に等角図・正投影図を描き分ける。"
+    ],
+    "requirements": "ブラウザ。作図には用紙と定規。",
+    "limitations": "教員向け設定は管理者の案内に従ってください。",
+    "repositoryUrl": "https://github.com/playa2021git/rittai-guriguri-custom",
+    "demoUrl": "https://playa2021git.github.io/rittai-guriguri-custom/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "mokko-navi"
+    ],
+    "license": "CC BY 4.0",
+    "credits": [
+      {
+        "label": "原作：川俣 純「立体グリグリ」",
+        "url": "https://jkawamata.github.io/rittai-guriguri-ipad/"
+      },
+      {
+        "label": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+      }
+    ],
+    "sourceReferences": [
+      "https://github.com/playa2021git/rittai-guriguri-custom/blob/94737fdfe6458465e6fde7600b3654e4ce4f0545/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "94737fdfe6458465e6fde7600b3654e4ce4f0545",
+    "screenshot": {
+      "file": "assets/screenshots/rittai-guriguri.webp",
+      "alt": "立方体と寸法設定・投影の操作パネル",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/rittai-guriguri-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/rittai-guriguri.webp",
+        "alt": "立方体と寸法設定・投影の操作パネル",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/rittai-guriguri-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/rittai-guriguri-custom/",
+      "commit": "94737fdfe6458465e6fde7600b3654e4ce4f0545",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：原作 川俣 純「立体グリグリ」、改変版 custom、CC BY 4.0。"
+    },
+    "background": "立体を回転して確認できる環境を用意し、正面・上面・側面からの見え方と紙面での表現を結び付ける。"
+  },
+  {
+    "id": "yolo-detector",
+    "title": "YOLOリアルタイム物体検出",
+    "subtitle": "COMPUTER VISION",
+    "description": "Chromebookのカメラで身近な物体を検出し、見え方や置き方を変えながら、画像認識の可能性と限界を考えます。",
+    "category": "情報の技術",
+    "tags": [
+      "AI",
+      "画像認識",
+      "YOLO",
+      "Chromebook"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 13,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "物体の見え方と認識結果の関係を、観察記録を基に説明できる。"
+    ],
+    "features": [
+      "ブラウザでのYOLO推論",
+      "カメラ映像への検出表示",
+      "日本語インターフェース"
+    ],
+    "lessonIdeas": [
+      "同じ物体を角度や明るさを変えて映し、認識結果を比較する。"
+    ],
+    "requirements": "対応ブラウザ・カメラ権限。モデルの読み込みとWeb環境はREADME参照。",
+    "limitations": "カメラに個人情報や生徒の顔を映さないよう、物品を用いた検証から始めてください。",
+    "repositoryUrl": "https://github.com/playa2021git/chromebook-yolo-object-detector-ja",
+    "demoUrl": "https://playa2021git.github.io/chromebook-yolo-object-detector-ja/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "digital-lab",
+      "sensor-quiz"
+    ],
+    "license": "MIT（コード）。モデル・ライブラリはTHIRD_PARTY_NOTICES.mdを参照。",
+    "credits": [
+      {
+        "label": "Nomi・モデルと依存ライブラリのクレジット",
+        "url": "https://github.com/playa2021git/chromebook-yolo-object-detector-ja/blob/8654744c861dbcd7e2ce397a526078c982b2c6d7/THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "sourceReferences": [
+      "https://github.com/playa2021git/chromebook-yolo-object-detector-ja/blob/8654744c861dbcd7e2ce397a526078c982b2c6d7/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "8654744c861dbcd7e2ce397a526078c982b2c6d7",
+    "screenshot": null,
+    "screenshots": [],
+    "screenshotSource": null,
+    "background": "普段目にする画像認識を身近な物品で試し、見誤りや見落としが生じる条件を観察する。"
+  },
+  {
+    "id": "sensor-quiz",
+    "title": "センサークイズ",
+    "subtitle": "SENSING & CONTROL",
+    "description": "基礎編と応用編のクイズを通して、センサが測れる情報や限界を知り、目的に合うセンサの選び方を考えます。",
+    "category": "情報の技術",
+    "tags": [
+      "AI",
+      "計測・制御",
+      "ゲーム型学習",
+      "micro:bit"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 14,
+    "status": null,
+    "grade": "中学校技術科（学年は授業計画に応じて）",
+    "learningObjectives": [
+      "対象の値を取得するセンサを選び、その限界も説明できる。"
+    ],
+    "features": [
+      "○×形式の基礎編",
+      "4択形式の応用編",
+      "各問題の解説"
+    ],
+    "lessonIdeas": [
+      "試作前に測りたい量と使うセンサを理由とともに選ぶ。"
+    ],
+    "requirements": "ブラウザ。",
+    "limitations": "主にセンサ選択の導入用です。実機の仕様は別途確認してください。",
+    "repositoryUrl": "https://github.com/playa2021git/sensor-quiz",
+    "demoUrl": "https://playa2021git.github.io/sensor-quiz/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "reinvent-lab",
+      "prompt-maker"
+    ],
+    "license": "MIT（コード）。画像素材はIMAGE_ASSETS.md等を参照。",
+    "credits": [
+      {
+        "label": "問題画像・キャラクターの出典",
+        "url": "https://github.com/playa2021git/sensor-quiz/blob/441bb71f8c98bab637d74cd696e7974109654352/IMAGE_ASSETS.md"
+      }
+    ],
+    "sourceReferences": [
+      "https://github.com/playa2021git/sensor-quiz/blob/441bb71f8c98bab637d74cd696e7974109654352/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "441bb71f8c98bab637d74cd696e7974109654352",
+    "screenshot": {
+      "file": "assets/screenshots/sensor-quiz.webp",
+      "alt": "基礎編と応用編を選ぶセンサークイズの画面",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/sensor-quiz-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/sensor-quiz.webp",
+        "alt": "基礎編と応用編を選ぶセンサークイズの画面",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/sensor-quiz-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/sensor-quiz/",
+      "commit": "441bb71f8c98bab637d74cd696e7974109654352",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：導入のモード選択。出典はIMAGE_ASSETS.md。"
+    },
+    "background": "計測したい対象とセンサから得られる値の違いを理解し、試作に必要なセンサを選べるようにする。"
+  },
+  {
+    "id": "materials-research",
+    "title": "材料の組み合わせ探究",
+    "subtitle": "MATERIALS RESEARCH",
+    "description": "身近な製品を観察して材料と使い方の関係を考察。AIからの助言については、根拠を確かめて自分の考えを見直します。",
+    "category": "材料と加工の技術",
+    "tags": [
+      "生成AI",
+      "探究学習",
+      "材料",
+      "問題解決"
+    ],
+    "featured": false,
+    "featuredOrder": null,
+    "displayOrder": 15,
+    "status": null,
+    "grade": "中学1年",
+    "learningObjectives": [
+      "部品に使われている材料の特性と使われ方の関係を説明できる。"
+    ],
+    "features": [
+      "製品と部品ごとの材料調査",
+      "材料変更の提案",
+      "AIの助言を検討する提出前チェック"
+    ],
+    "lessonIdeas": [
+      "部品の役割から材料を選んだ理由を説明し、別の材料に替えた場合を考える。"
+    ],
+    "requirements": "ブラウザ。活用に応じてスライド作成ツール。",
+    "limitations": "写真の権利と出典、生成AIサービスの利用条件・個人情報に注意してください。",
+    "repositoryUrl": "https://github.com/playa2021git/materials-research-guide",
+    "demoUrl": "https://playa2021git.github.io/materials-research-guide/",
+    "demoStatus": "unverified",
+    "relatedProjects": [
+      "mokko-navi"
+    ],
+    "license": "MIT（コード）",
+    "credits": [],
+    "sourceReferences": [
+      "https://github.com/playa2021git/materials-research-guide/blob/188bed40d677968f14d424ec1c189b123371b201/README.md"
+    ],
+    "lastVerified": "2026-12-11",
+    "commit": "188bed40d677968f14d424ec1c189b123371b201",
+    "screenshot": {
+      "file": "assets/screenshots/materials-research.webp",
+      "alt": "材料探究のスライド構成と課題手順のガイド",
+      "width": 1600,
+      "height": 900,
+      "thumbnail": "assets/screenshots/materials-research-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/materials-research.webp",
+        "alt": "材料探究のスライド構成と課題手順のガイド",
+        "width": 1600,
+        "height": 900,
+        "thumbnail": "assets/screenshots/materials-research-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "http://127.0.0.1:4370/materials-research-guide/",
+      "commit": "188bed40d677968f14d424ec1c189b123371b201",
+      "capturedDate": "2026-12-11",
+      "caption": "ローカル再現：課題の説明と構成。見本の写真を含まない範囲。"
+    },
+    "background": "材料名の調査を、製品の目的に照らして特性を考察し、改善案を説明する学習につなげる。"
+  }
+]
