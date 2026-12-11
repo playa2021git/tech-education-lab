@@ -1,8 +1,8 @@
 # 調査記録
 
-調査日：2026-12-11。各リポジトリを読み取り専用で取得し、README、エントリーポイント、ライセンスまたは第三者素材の記載を確認した。GitHub APIのリポジトリ情報で全22件がpublicであることを確認した。
+調査日：2026-12-11。各リポジトリを読み取り専用で取得し、README、エントリーポイント、ライセンスまたは第三者素材の記載を確認した。GitHub APIのリポジトリ情報で掲載中の全21件がpublicであることを確認した。
 
-主要15教材はいずれもGitHub API上でPagesが有効。ただし公開ホスト `playa2021git.github.io` へのHTTPS接続がクラウドプロキシで403となり、実際のURL・画面・主要操作のライブ検証は未実施。教材リンクは全件「公開未確認」とした。画像の確認結果は[画面写真の記録](SCREENSHOTS.md)を参照。
+主要14教材はいずれもGitHub API上でPagesが有効。ただし公開ホスト `playa2021git.github.io` へのHTTPS接続がクラウドプロキシで403となり、実際のURL・画面・主要操作のライブ検証は未実施。教材リンクは全件「公開未確認」とした。画像の確認結果は[画面写真の記録](SCREENSHOTS.md)を参照。
 
 | 教材リポジトリ | 調査コミットのREADME | Pages設定 | ライセンス・補足 |
 |---|---|---|---|
@@ -18,7 +18,6 @@
 | japanese-house-earthquake-sim | [`b3fbfb6df8`](https://github.com/playa2021git/japanese-house-earthquake-sim/blob/b3fbfb6df832448c0763f4ad7ba14ccbb69cb14c/README.md) | 有効 | MIT |
 | GearSpeedSimulator | [`06a7a2a3a8`](https://github.com/playa2021git/GearSpeedSimulator/blob/06a7a2a3a8d19c199aa9d9e9ab5dbd5398e37cc2/README.md) | 有効 | MIT。描画にThree.jsを使用。 |
 | rittai-guriguri-custom | [`94737fdfe6`](https://github.com/playa2021git/rittai-guriguri-custom/blob/94737fdfe6458465e6fde7600b3654e4ce4f0545/README.md) | 有効 | CC BY 4.0 |
-| chromebook-yolo-object-detector-ja | [`8654744c86`](https://github.com/playa2021git/chromebook-yolo-object-detector-ja/blob/8654744c861dbcd7e2ce397a526078c982b2c6d7/README.md) | 有効 | MIT（コード）。モデル・ライブラリはTHIRD_PARTY_NOTICES.mdを参照。 |
 | sensor-quiz | [`441bb71f8c`](https://github.com/playa2021git/sensor-quiz/blob/441bb71f8c98bab637d74cd696e7974109654352/README.md) | 有効 | MIT（コード）。画像素材はIMAGE_ASSETS.md等を参照。 |
 | materials-research-guide | [`188bed40d6`](https://github.com/playa2021git/materials-research-guide/blob/188bed40d677968f14d424ec1c189b123371b201/README.md) | 有効 | MIT（コード） |
 | reinvent-device-guide | [`f6f69849ac`](https://github.com/playa2021git/reinvent-device-guide/blob/f6f69849ac4c42f65a7cf3b95b14878ce2ccd415/README.md) | 有効 | MIT |
