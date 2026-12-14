@@ -4,7 +4,7 @@
 
 | 教材 | 出典・撮影対象 | コミット | 撮影日 | 内容 |
 |---|---|---|---|---|
-| Block2Script | [元画像](https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/docs/permission-assets/03-script-to-block.png) | [`1f5de5fe6a`](https://github.com/playa2021git/block2script/tree/1f5de5fe6a85cd121178310c969f26665d0d7560) | 記載なし | 既存の公開用ビルド検証資料。撮影日未記載。 |
+| Block2Script | [元画像](https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/docs/permission-assets/03-script-to-block.png) | [`1f5de5fe6a`](https://github.com/playa2021git/block2script-v2/tree/255e792a9c100cab9c21eec1bacbf5a6dcbff933) | 記載なし | 既存の公開用ビルド検証資料。撮影日未記載。 |
 | 木工製作ナビ＋ | [元画像](https://github.com/playa2021git/mokko-navi-plus/blob/680eeff82cce15b8ca1e3c2c84126660e9629ded/docs/3d-workspace.png) | [`680eeff82c`](https://github.com/playa2021git/mokko-navi-plus/tree/680eeff82cce15b8ca1e3c2c84126660e9629ded) | 記載なし | README掲載の作品例F。撮影日未記載。 |
 | デジタル実験室 DIGITAL LAB | `http://127.0.0.1:4370/digital-lab/#rgb-color` | [`4da53737fe`](https://github.com/playa2021git/digital-lab/tree/4da53737fe87b17ebed0e395d5be8e6a3dde14ec) | 2026-12-11 | ローカル再現：RGB・色数の実験。 |
 | くるまのCO₂e実験室 | `http://127.0.0.1:4370/EV-Life-Cycle-Assessment-Calculator/#results` | [`8cf642d419`](https://github.com/playa2021git/EV-Life-Cycle-Assessment-Calculator/tree/8cf642d419206e1a0ecf33251a67325f723ff1d4) | 2026-12-11 | ローカル再現：既定条件の比較結果。車両写真のない範囲。 |

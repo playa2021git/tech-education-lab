@@ -1,7 +1,7 @@
 [
   {
     "id": "block2script",
-    "title": "Block2Script",
+    "title": "Block2Script V2",
     "subtitle": "BLOCKS ⇄ SCRIPT",
     "description": "ブロック型プログラムと専用スクリプトを行き来し、生成AIが提案したプログラムを読み解き、試しながら改良する学習環境。",
     "category": "情報の技術",
@@ -31,9 +31,9 @@
     ],
     "requirements": "Chromebook等のブラウザ。計測・制御には構成に応じたmicro:bit等。",
     "limitations": "Stretch3を基盤とする開発・Chromebook検証版。Scratch Foundation・MITの公式・公認製品ではありません。一般JavaScript実行環境や生成AI内蔵環境ではありません。",
-    "repositoryUrl": "https://github.com/playa2021git/block2script",
-    "demoUrl": "https://playa2021git.github.io/block2script/",
-    "demoStatus": "unverified",
+    "repositoryUrl": "https://github.com/playa2021git/block2script-v2",
+    "demoUrl": "https://playa2021git.github.io/block2script-v2/",
+    "demoStatus": "verified",
     "samples": [
       {
         "file": "01-neon-snake",
@@ -74,18 +74,18 @@
       },
       {
         "label": "上流・第三者素材",
-        "url": "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/THIRD_PARTY_NOTICES.md"
+        "url": "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/THIRD_PARTY_NOTICES.md"
       },
       {
         "label": "画像の出典（リポジトリ掲載画面）",
-        "url": "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/docs/permission-assets/03-script-to-block.png"
+        "url": "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/docs/permission-assets/03-script-to-block.png"
       }
     ],
     "sourceReferences": [
-      "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/README.md"
+      "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/README.md"
     ],
-    "lastVerified": "2026-12-11",
-    "commit": "1f5de5fe6a85cd121178310c969f26665d0d7560",
+    "lastVerified": "2026-12-15",
+    "commit": "255e792a9c100cab9c21eec1bacbf5a6dcbff933",
     "screenshot": {
       "file": "assets/screenshots/block2script.webp",
       "alt": "ブロックと専用スクリプトの対応を表示したBlock2Scriptの検証画面",
@@ -103,8 +103,8 @@
       }
     ],
     "screenshotSource": {
-      "url": "https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/docs/permission-assets/03-script-to-block.png",
-      "commit": "1f5de5fe6a85cd121178310c969f26665d0d7560",
+      "url": "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/docs/permission-assets/03-script-to-block.png",
+      "commit": "255e792a9c100cab9c21eec1bacbf5a6dcbff933",
       "capturedDate": null,
       "caption": "既存の公開用ビルド検証資料。撮影日未記載。"
     },
