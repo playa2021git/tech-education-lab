@@ -4,9 +4,11 @@
 
 主要14教材はいずれもGitHub API上でPagesが有効。ただし公開ホスト `playa2021git.github.io` へのHTTPS接続がクラウドプロキシで403となり、実際のURL・画面・主要操作のライブ検証は未実施。教材リンクは全件「公開未確認」とした。画像の確認結果は[画面写真の記録](SCREENSHOTS.md)を参照。
 
+2026-12-15 更新。Block2Script V2 は利用者が公開版でカメラ入力と仮想サーボの連動を確認済み。教材の起動先とソースをV2に変更した。
+
 | 教材リポジトリ | 調査コミットのREADME | Pages設定 | ライセンス・補足 |
 |---|---|---|---|
-| block2script | [`1f5de5fe6a`](https://github.com/playa2021git/block2script/blob/1f5de5fe6a85cd121178310c969f26665d0d7560/README.md) | 有効 | AGPL-3.0-only。上流・第三者素材の条件はTHIRD_PARTY_NOTICES.mdを参照。 |
+| block2script-v2 | [`255e792a9c`](https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/README.md) | 有効 | AGPL-3.0-only。上流・第三者素材の条件はTHIRD_PARTY_NOTICES.mdを参照。 |
 | mokko-navi-plus | [`680eeff82c`](https://github.com/playa2021git/mokko-navi-plus/blob/680eeff82cce15b8ca1e3c2c84126660e9629ded/README.md) | 有効 | CC BY 4.0。Three.js等はTHIRD_PARTY_LICENSES.mdを参照。 |
 | digital-lab | [`4da53737fe`](https://github.com/playa2021git/digital-lab/blob/4da53737fe87b17ebed0e395d5be8e6a3dde14ec/README.md) | 有効 | MIT |
 | EV-Life-Cycle-Assessment-Calculator | [`8cf642d419`](https://github.com/playa2021git/EV-Life-Cycle-Assessment-Calculator/blob/8cf642d419206e1a0ecf33251a67325f723ff1d4/README.md) | 有効 | MIT（コード）。データ・車両写真はLICENSE-NOTES.mdを参照。 |

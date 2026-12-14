@@ -210,7 +210,7 @@ def sample_downloads(p):
 <p>完成品（.sb3）を保存し、Block2Scriptの「ファイル」→「コンピューターから読み込む」で開き、緑の旗を押します。キー操作の前にステージを一度クリックします。</p>
 <p>コードを試すときは、「コードを表示」→「コードをコピー」を押します。Block2Scriptで新しい作品を開き、指定の拡張機能を追加してBlock2Botを選びます。右のScript欄に貼り付け、「検証」→「Scratchへ反映」を押します。</p>
 <div class="sample-actions">
-{external(p['demoUrl'], 'Block2Scriptを開く', 'button secondary')}
+{external(p['demoUrl'], 'Block2Script V2を開く', 'button secondary')}
 <a class="button secondary" href="samples/{E(p['samplesArchive'])}" download>{len(samples)}作品をまとめて保存（ZIP） <span aria-hidden="true">↓</span></a>
 </div>
 <div class="sample-grid">{''.join(cards)}</div>
