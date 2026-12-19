@@ -1,9 +1,9 @@
 [
   {
     "id": "block2script",
-    "title": "Block2Script V2",
+    "title": "Block2Script V3",
     "subtitle": "BLOCKS ⇄ SCRIPT",
-    "description": "ブロック型プログラムと専用スクリプトを行き来し、生成AIが提案したプログラムを読み解き、試しながら改良する学習環境。",
+    "description": "ブロックとScriptを行き来しながら、入力・判断・出力のつながりを確かめるプログラミング環境。仮想基板から始め、USBで実機へ進めます。",
     "category": "情報の技術",
     "tags": [
       "生成AI",
@@ -11,29 +11,36 @@
       "計測・制御",
       "micro:bit",
       "Scratch",
-      "Stretch3"
+      "Stretch3",
+      "無線",
+      "重量センサ",
+      "基板音楽",
+      "無線",
+      "重量センサ",
+      "基板音楽"
     ],
     "featured": true,
     "featuredOrder": 1,
     "displayOrder": 1,
-    "status": "開発・検証版",
+    "status": "USB・無線対応",
     "grade": "中学校技術科（学年は授業計画に応じて）",
     "learningObjectives": [
       "専用スクリプトとブロックの対応を示し、プログラムの動作を説明できる。"
     ],
     "features": [
-      "ブロックとBlock2Script Scriptの相互変換",
-      "対応する命令の確認",
-      "プロジェクトの保存・読み込み"
+      "専用Scriptの検証とブロックへの反映、.sb3での保存",
+      "5×5のアイコン45種、基板音楽の音階・拍・テンポ・休符",
+      "重量センサの接続判定と風袋引き、無線による数値・文字列・名前付き数値の送受信"
     ],
     "lessonIdeas": [
-      "生成された命令をブロックと照合し、意図した動作に修正する。"
+      "仮想基板でハートと音階を試し、音の長さを変える。",
+      "同じ無線グループで数値を送り、相手の受信と表示の変化を観察する。"
     ],
-    "requirements": "Chromebook等のブラウザ。計測・制御には構成に応じたmicro:bit等。",
-    "limitations": "Stretch3を基盤とする開発・Chromebook検証版。Scratch Foundation・MITの公式・公認製品ではありません。一般JavaScript実行環境や生成AI内蔵環境ではありません。",
-    "repositoryUrl": "https://github.com/playa2021git/block2script-v2",
-    "demoUrl": "https://playa2021git.github.io/block2script-v2/",
-    "demoStatus": "verified",
+    "requirements": "仮想基板はブラウザで試せます。実機はmicro:bit V2、共通HEX 1.0.3、Chromeとデータ対応USBを使用。実行中は接続を維持します。実機の無線試験は端末と基板を2組用意します。",
+    "limitations": "HEXの転送は以前のプログラムを上書きします。同版は再転送不要。Stretch3を基盤とする独自教材です。Scratch Foundation・MITの公式・公認製品ではありません。Scriptは専用形式で、生成AIは別途利用します。",
+    "repositoryUrl": "https://github.com/playa2021git/block2script-v3",
+    "demoUrl": "https://playa2021git.github.io/block2script-v3/",
+    "demoStatus": "published",
     "samples": [
       {
         "file": "01-neon-snake",
@@ -74,39 +81,35 @@
       },
       {
         "label": "上流・第三者素材",
-        "url": "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/THIRD_PARTY_NOTICES.md"
-      },
-      {
-        "label": "画像の出典（リポジトリ掲載画面）",
-        "url": "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/docs/permission-assets/03-script-to-block.png"
+        "url": "https://github.com/playa2021git/block2script-v3/blob/b387a2e7e6760c2d03755564849e5462b16c78e3/THIRD_PARTY_NOTICES.md"
       }
     ],
     "sourceReferences": [
-      "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/README.md"
+      "https://github.com/playa2021git/block2script-v3/blob/b387a2e7e6760c2d03755564849e5462b16c78e3/README.md"
     ],
-    "lastVerified": "2026-12-15",
-    "commit": "255e792a9c100cab9c21eec1bacbf5a6dcbff933",
+    "lastVerified": "2026-12-19",
+    "commit": "b387a2e7e6760c2d03755564849e5462b16c78e3",
     "screenshot": {
       "file": "assets/screenshots/block2script.webp",
-      "alt": "ブロックと専用スクリプトの対応を表示したBlock2Scriptの検証画面",
+      "alt": "V3でハートの表示と基板音楽をブロックとScriptで照合する画面",
       "width": 1440,
-      "height": 900,
+      "height": 810,
       "thumbnail": "assets/screenshots/block2script-thumb.webp"
     },
     "screenshots": [
       {
         "file": "assets/screenshots/block2script.webp",
-        "alt": "ブロックと専用スクリプトの対応を表示したBlock2Scriptの検証画面",
+        "alt": "V3でハートの表示と基板音楽をブロックとScriptで照合する画面",
         "width": 1440,
-        "height": 900,
+        "height": 810,
         "thumbnail": "assets/screenshots/block2script-thumb.webp"
       }
     ],
     "screenshotSource": {
-      "url": "https://github.com/playa2021git/block2script-v2/blob/255e792a9c100cab9c21eec1bacbf5a6dcbff933/docs/permission-assets/03-script-to-block.png",
-      "commit": "255e792a9c100cab9c21eec1bacbf5a6dcbff933",
-      "capturedDate": null,
-      "caption": "既存の公開用ビルド検証資料。撮影日未記載。"
+      "url": "https://playa2021git.github.io/block2script-v3/",
+      "commit": "b387a2e7e6760c2d03755564849e5462b16c78e3",
+      "capturedDate": "2026-12-19",
+      "caption": "ローカル再現。V3の音楽サンプルをScript欄から反映。"
     },
     "background": "ブロックが読みやすい学習者にも、生成AIが提案したテキストと実行結果を言葉で説明できるようにする。"
   },
@@ -327,7 +330,7 @@
     "id": "reinvent-lab",
     "title": "RE:INVENT LAB — 再発明",
     "subtitle": "TECHNOLOGY & PROBLEM SOLVING",
-    "description": "生活の中にある製品や困りごとから出発し、センサとプログラムを組み合わせた解決策を構想・試作するための制作ガイド。",
+    "description": "生活の中の不便を見つけて、部品選びから実験、発表までをたどる制作ガイド。明るさ、画像判定、重さ、傾き無線の模型を操作できます。",
     "category": "情報の技術",
     "tags": [
       "生成AI",
@@ -339,24 +342,24 @@
     "featured": true,
     "featuredOrder": 5,
     "displayOrder": 5,
-    "status": "制作マニュアルのモックアップ",
+    "status": "体験模型つき",
     "grade": "中学校技術科（学年は授業計画に応じて）",
     "learningObjectives": [
       "生活上の課題を入力・処理・出力で表し、試作で仮説を検証できる。"
     ],
     "features": [
-      "製品の仕組みの分析",
-      "構想・試作・検証の制作マニュアル",
-      "関連する計測・制御教材"
+      "6段階の制作手順と実験の記録例",
+      "199 gと200 gで出力を比べる重量の模型",
+      "送信側の傾きと受信側の明るさを連動させる無線の模型"
     ],
     "lessonIdeas": [
       "身近な製品を分析し、課題に合わせて動作条件を決め、試作を改良する。"
     ],
     "requirements": "ブラウザ。試作にはmicro:bit、用途に応じたセンサ・出力装置。",
-    "limitations": "ソース上では制作マニュアルのモックアップ。活動の実施・成果を示す情報ではありません。",
+    "limitations": "模型はブラウザ内の説明用です。実物の測定値、画像認識の精度や無線到達を保証しません。",
     "repositoryUrl": "https://github.com/playa2021git/reinvent-manual",
-    "demoUrl": "https://playa2021git.github.io/reinvent-manual/",
-    "demoStatus": "unverified",
+    "demoUrl": "https://playa2021git.github.io/reinvent-manual/?via=lab",
+    "demoStatus": "published",
     "relatedProjects": [
       "block2script",
       "prompt-maker",
@@ -365,39 +368,39 @@
     "license": "MIT",
     "credits": [],
     "sourceReferences": [
-      "https://github.com/playa2021git/reinvent-manual/blob/283f0845eebf0c23538012235c18c0703bf2289a/README.md"
+      "https://github.com/playa2021git/reinvent-manual/blob/0a94cacd139bb2509f9e70dc1eaedd72ab1003df/README.md"
     ],
-    "lastVerified": "2026-12-11",
-    "commit": "283f0845eebf0c23538012235c18c0703bf2289a",
+    "lastVerified": "2026-12-19",
+    "commit": "0a94cacd139bb2509f9e70dc1eaedd72ab1003df",
     "screenshot": {
       "file": "assets/screenshots/reinvent-lab.webp",
-      "alt": "明るさを用いた製品のしくみを段階ごとに示す教材画面",
-      "width": 1600,
-      "height": 900,
+      "alt": "ハートが光る基板を描いた再発明マニュアルの表紙",
+      "width": 1440,
+      "height": 810,
       "thumbnail": "assets/screenshots/reinvent-lab-thumb.webp"
     },
     "screenshots": [
       {
         "file": "assets/screenshots/reinvent-lab.webp",
-        "alt": "明るさを用いた製品のしくみを段階ごとに示す教材画面",
-        "width": 1600,
-        "height": 900,
+        "alt": "ハートが光る基板を描いた再発明マニュアルの表紙",
+        "width": 1440,
+        "height": 810,
         "thumbnail": "assets/screenshots/reinvent-lab-thumb.webp"
       }
     ],
     "screenshotSource": {
-      "url": "http://127.0.0.1:4370/reinvent-manual/#workbench",
-      "commit": "283f0845eebf0c23538012235c18c0703bf2289a",
-      "capturedDate": "2026-12-11",
-      "caption": "ローカル再現：明るさによる通知の例。"
+      "url": "https://playa2021git.github.io/reinvent-manual/?via=lab",
+      "commit": "0a94cacd139bb2509f9e70dc1eaedd72ab1003df",
+      "capturedDate": "2026-12-19",
+      "caption": "ローカル再現。再発明の制作手順と体験模型への入口。"
     },
     "background": "身近な不便を具体的な入力・処理・出力に分解し、手持ちの機材で検証できる課題として表現する。"
   },
   {
     "id": "prompt-maker",
-    "title": "Block2Script プロンプトメーカー",
+    "title": "Block2Script V3 プロンプトメーカー",
     "subtitle": "PROMPT DESIGN",
-    "description": "作品の目的から、使うセンサ・AI・アクチュエータと動作条件を整理し、生成AIに渡す指示文を組み立てます。",
+    "description": "センサ・AI・出力装置と動作条件を選び、V3向けの指示文を作成。デバイスガイドで選んだ部品を引き継げます。",
     "category": "情報の技術",
     "tags": [
       "生成AI",
@@ -408,15 +411,15 @@
     "featured": false,
     "featuredOrder": null,
     "displayOrder": 6,
-    "status": null,
+    "status": "デバイスガイド連携",
     "grade": "中学校技術科（学年は授業計画に応じて）",
     "learningObjectives": [
       "目的と動作条件を整理し、生成AIへの指示文として表現できる。"
     ],
     "features": [
-      "装置と接続端子の設定",
-      "AIのClassと動作条件",
-      "指示文の生成"
+      "部品の選択と信号端子の重複チェック",
+      "AIのClass名、動作と停止の条件、無線の送受信を整理",
+      "V3用の指示文を生成してコピー"
     ],
     "lessonIdeas": [
       "仕様を言葉にして指示文を作り、生成結果と見比べて指示を改善する。"
@@ -424,8 +427,8 @@
     "requirements": "ブラウザ。生成AIの利用は別途。",
     "limitations": "生成されたコードは動作や安全性を検証してから使用してください。",
     "repositoryUrl": "https://github.com/playa2021git/block2script-prompt-builder",
-    "demoUrl": "https://playa2021git.github.io/block2script-prompt-builder/",
-    "demoStatus": "unverified",
+    "demoUrl": "https://playa2021git.github.io/block2script-prompt-builder/?via=lab",
+    "demoStatus": "published",
     "relatedProjects": [
       "block2script",
       "reinvent-lab"
@@ -433,13 +436,32 @@
     "license": "明示された包括ライセンスは未確認",
     "credits": [],
     "sourceReferences": [
-      "https://github.com/playa2021git/block2script-prompt-builder/blob/0887547010d2a54c8533dede2bf6f0484c4a4423/README.md"
+      "https://github.com/playa2021git/block2script-prompt-builder/blob/8b3c4b96984650e8e64f1b92fed09d7466b781aa/README.md"
     ],
-    "lastVerified": "2026-12-11",
-    "commit": "0887547010d2a54c8533dede2bf6f0484c4a4423",
-    "screenshot": null,
-    "screenshots": [],
-    "screenshotSource": null,
+    "lastVerified": "2026-12-19",
+    "commit": "8b3c4b96984650e8e64f1b92fed09d7466b781aa",
+    "screenshot": {
+      "file": "assets/screenshots/prompt-maker.webp",
+      "alt": "目的を入力しセンサと出力を選ぶV3のプロンプトメーカー",
+      "width": 1440,
+      "height": 810,
+      "thumbnail": "assets/screenshots/prompt-maker-thumb.webp"
+    },
+    "screenshots": [
+      {
+        "file": "assets/screenshots/prompt-maker.webp",
+        "alt": "目的を入力しセンサと出力を選ぶV3のプロンプトメーカー",
+        "width": 1440,
+        "height": 810,
+        "thumbnail": "assets/screenshots/prompt-maker-thumb.webp"
+      }
+    ],
+    "screenshotSource": {
+      "url": "https://playa2021git.github.io/block2script-prompt-builder/?via=lab",
+      "commit": "8b3c4b96984650e8e64f1b92fed09d7466b781aa",
+      "capturedDate": "2026-12-19",
+      "caption": "ローカル再現。作品の目的から指示文を組み立てるワークショップ。"
+    },
     "background": "動作仕様を言葉にし、使う装置や開始・停止条件を確認してから生成AIに提示する。"
   },
   {

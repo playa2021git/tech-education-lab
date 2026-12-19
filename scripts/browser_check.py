@@ -82,6 +82,14 @@ def main():
             page.close()
 
         page = browser.new_page(viewport={'width':390,'height':844}, permissions=['clipboard-read', 'clipboard-write'])
+        page.goto(url + 'skills/')
+        assert_layout(page)
+        for role in ('coach', 'idea', 'code', 'program'):
+            card = page.locator('#' + role)
+            card.locator('button[data-skill-copy]').click()
+            expect(card.get_by_role('status')).to_contain_text('コピーしました')
+            assert page.evaluate('navigator.clipboard.readText()') == (ROOT / 'skills' / (role + '.txt')).read_text()
+        assert not page.locator('a[href*="gemini.google.com/gem/"]').count()
         for project in PROJECTS:
             response = page.goto(f'{url}projects/{project["id"]}/index.html')
             assert response.ok, response.status

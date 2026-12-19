@@ -93,7 +93,7 @@ def preview(p, prefix='', eager=False, full=False):
 
 
 def demo(p):
-    if p['demoStatus'] == 'verified':
+    if p['demoStatus'] in ('verified','published'):
         return external(p['demoUrl'], '教材を使う', 'button primary')
     return '<span class="availability"><i></i>公開未確認</span>'
 
@@ -134,6 +134,50 @@ def heading(en, ja, id, description=''):
     return f'<div class="section-heading"><div><p class="kicker">{en}</p><h2 id="{id}">{ja}</h2></div>' + (f'<p>{description}</p>' if description else '') + '</div>'
 
 
+def skill_page():
+    cards = []
+    for i, row in enumerate(read('skills'), 1):
+        key = row['id']
+        text = (ROOT / 'skills' / (key + '.txt')).read_text()
+        launch = external(row['shareUrl'], 'Geminiでスキルを開く', 'button primary') if row['shareUrl'] else ''
+        extra = external('https://github.com/playa2021git/block2script-v3/tree/main/docs/gem-knowledge', 'V3の命令辞書を見る') if key == 'code' else ''
+        cards.append(f'''<article id="{key}" class="skill-card">
+<p class="kicker">0{i} / {len(text):,} 文字</p><h2>{E(row['title'])}</h2>
+<p>{E(row['description'])}</p><blockquote>{E(row['example'])}</blockquote>
+<div class="hero-actions">{launch}<button type="button" class="button primary" data-skill-copy hidden>指示文をコピー</button><a href="{key}.txt" download class="button secondary">保存 .txt ↓</a></div>
+<p role="status"></p><details><summary>指示文の全文を読む</summary><pre tabindex="0"><code>{E(text)}</code></pre></details>
+{extra}</article>''')
+    links = ''.join(f'<a href="#{r["id"]}">{label}</a>' for r,label in zip(read('skills'),['構想','構想図','コード','解説図']))
+    return layout('再発明のAIスキル | '+TITLE, '発想からプログラム解説まで、コピーして使える公開用の指示文。', 'skills/', f'''
+<div class="shell detail-page">
+<p class="kicker">RE:INVENT / AI SKILLS</p><h1>再発明を支える、4つのAIスキル。</h1>
+<p class="lead">指示文をコピーし、Geminiのスキル作成画面に貼り付けます。チャットで試す場合は、指示文のあとに相談内容を続けてください。</p>
+<p>ファイルの添付は不要です。入力欄の上限や画像生成の可否は利用環境で確認してください。個人情報や未公開資料は入力しないでください。</p>
+<div class="skill-nav">{links}</div>
+<div class="skill-grid">{''.join(cards)}</div>
+<section class="detail-section"><h2>生成したコードを試す</h2>
+<p>コードメーカーは入門用です。例にない命令は、V3のブロックから得たScriptや命令辞書の該当箇所を相談文に加えます。生成したコードは仮想基板で検証し、実機の配線・電源・停止条件を確認してください。</p>
+<a class="button primary" href="../projects/block2script/index.html#hardware">V3のサンプルを見る →</a></section></div><script defer src="skills.js"></script>''', '../')
+
+
+def v3_panel(prefix=''):
+    links = [('reinvent-manual/?via=lab#workbench','作品例を動かす'),('reinvent-device-guide/?via=lab#combine','部品を組み合わせる'),('block2script-prompt-builder/?via=lab','指示文を作る'),('block2script-v3/','V3で試す')]
+    actions = ''.join(external('https://playa2021git.github.io/'+path, label) for path,label in links)
+    return f'''<section class="lab-path"><div><p class="kicker">RE:INVENT / BLOCK2SCRIPT V3</p><h2>アイデアを、動く試作に。</h2>
+<p>重さで月を灯す。傾きで、離れたライトを調節する。<br>ブラウザの模型から、実機を使った検証まで。</p>
+<div class="path-links">{actions}</div><a href="{prefix}skills/index.html" class="button primary">公開用AIスキルを使う →</a></div>
+<div class="lab-art" aria-hidden="true"><span></span><img src="{prefix}assets/branding/lab-board.svg" width="720" height="530" alt=""></div></section>'''
+
+
+def hardware():
+    examples = [('music','ハートと音階','緑の旗でド・ミ・ソとメロディを再生。実機では音量を下げてから試します。'),
+                ('scale','重さと風袋引き','Mini Scalesを接続して重さを表示。空の容器を載せてAでゼロ合わせ。'),
+                ('radio','無線で42を送る','仮想基板2台で、Aを押して相手の数値とハートを確認。実機は同じグループに設定します。')]
+    cards = ''.join(f'<article class="sample-card"><h3>{title}</h3><p>{text}</p>{external(BY_ID["block2script"]["demoUrl"]+"examples/"+key+".sb3","作品を保存 .sb3","button secondary")}</article>' for key,title,text in examples)
+    return f'''<section class="detail-section" id="hardware"><h2>V3で試す、3つの基板サンプル</h2><p>作品を保存し、V3の「ファイル」から読み込みます。まずは仮想基板で緑の旗を押してください。</p><div class="hardware-grid">{cards}</div>
+<div class="hero-actions">{external('https://playa2021git.github.io/reinvent-manual/?via=lab#usb','USB接続と共通HEXの準備','button secondary')}<a href="../../skills/index.html#code" class="button primary">コードメーカーV3の指示文 →</a></div></section>'''
+
+
 def home():
     tiles = ''.join(f'<figure class="tile tile-{i}">{preview(p, eager=i == 0)}<figcaption>{E(p["title"])}</figcaption></figure>'
                     for i, p in enumerate(FEATURED[:3]))
@@ -153,11 +197,12 @@ def home():
 <h1>技術教育の、<br><em>その先へ。</em></h1>
 <p class="lead">テクノロジーを学ぶ授業から、<br class="wide">テクノロジーで未来をつくる授業へ。</p>
 <p class="intro">{intro}</p>
-<div class="hero-actions"><a class="button primary" href="#library">教材を探す <span aria-hidden="true">→</span></a><a class="button secondary" href="#featured">代表教材を見る</a></div>
+<div class="hero-actions"><a class="button primary" href="#library">教材を探す <span aria-hidden="true">→</span></a><a class="button secondary" href="#featured">代表教材を見る</a><a class="button secondary" href="skills/index.html">AIスキルを使う</a></div>
 <p class="byline">{E(PROFILE['name'])}<span> / {E(PROFILE['role'])}</span></p>
 </div><div class="mosaic" aria-label="代表教材の画面">{tiles}</div>
 </div></section>
 <div class="index-strip"><div class="shell strip-inner"><span>学習領域</span>{''.join(f'<a href="#library" data-quick-filter="{E(k)}"><i class="{CATEGORIES[k]}"></i>{E(k)} <span aria-hidden="true">↗</span></a>' for k in active_categories)}</div></div>
+<div class="shell">{v3_panel()}</div>
 <section id="featured" class="section shell">{heading('FEATURED PROJECTS','代表教材','featured-title','設計、プログラミング、シミュレーション。<br>技術科の授業で深めたい学びから生まれた教材です。')}
 <div class="feature-grid">{''.join(card(p, True) for p in FEATURED)}</div></section>
 <section id="library" class="section library"><div class="shell">{heading('RESOURCE LIBRARY','教材ライブラリ','library-title')}
@@ -210,7 +255,7 @@ def sample_downloads(p):
 <p>完成品（.sb3）を保存し、Block2Scriptの「ファイル」→「コンピューターから読み込む」で開き、緑の旗を押します。キー操作の前にステージを一度クリックします。</p>
 <p>コードを試すときは、「コードを表示」→「コードをコピー」を押します。Block2Scriptで新しい作品を開き、指定の拡張機能を追加してBlock2Botを選びます。右のScript欄に貼り付け、「検証」→「Scratchへ反映」を押します。</p>
 <div class="sample-actions">
-{external(p['demoUrl'], 'Block2Script V2を開く', 'button secondary')}
+{external(p['demoUrl'], 'Block2Script V3を開く', 'button secondary')}
 <a class="button secondary" href="samples/{E(p['samplesArchive'])}" download>{len(samples)}作品をまとめて保存（ZIP） <span aria-hidden="true">↓</span></a>
 </div>
 <div class="sample-grid">{''.join(cards)}</div>
@@ -233,20 +278,20 @@ def detail(p):
 <nav class="breadcrumbs" aria-label="パンくずリスト"><a href="../../index.html#library">教材ライブラリ</a><span aria-hidden="true">/</span><span aria-current="page">{E(p['title'])}</span></nav>
 <div class="detail-intro"><p class="kicker">{E(p['subtitle'])}</p><div>{category(p)}</div><h1>{E(p['title'])}</h1><p class="lead">{E(p['description'])}</p>
 {tags(p)}<div class="hero-actions">{demo(p)}{external(p['repositoryUrl'], 'GitHubでソースを見る', 'button secondary')}</div></div>
-{sample_downloads(p)}<figure class="detail-media">{media}<figcaption>{E(p['screenshotSource']['caption']) if shot else '教材画面の画像は未掲載です。'}</figcaption></figure>
+{hardware() if p['id']=='block2script' else v3_panel(prefix) if p['id'] in ('reinvent-lab','prompt-maker') else ''}{sample_downloads(p)}<figure class="detail-media">{media}<figcaption>{E(p['screenshotSource']['caption']) if shot else '教材画面の画像は未掲載です。'}</figcaption></figure>
 <div class="detail-grid"><div>
 <section class="detail-section"><h2>教材の設計意図</h2><p>{E(p['background'])}</p></section>
 {listing('学習目標', p['learningObjectives'])}
 {listing('主な機能', p['features'])}
 {listing('授業での活用提案', p['lessonIdeas'])}
 <section class="detail-section"><h2>関連教材</h2>{related(p['relatedProjects'], prefix)}{technical}</section>
-</div><aside class="detail-aside"><h2>利用ガイド</h2><dl><dt>対象と学習分野</dt><dd>{E(p['grade'])}<br>{E(p['category'])}</dd><dt>必要な端末や機材</dt><dd>{E(p['requirements'])}</dd><dt>利用上の注意</dt><dd>{E(p['limitations'])}</dd><dt>開発・公開状況</dt><dd>{E(p['status'] or '開発状況の明示なし')}<br>{'公開動作確認済み' if p['demoStatus']=='verified' else '公開未確認'}<br>資料確認日：<time>{E(p['lastVerified'])}</time></dd><dt>ライセンス</dt><dd>{E(p['license'])}</dd></dl>
+</div><aside class="detail-aside"><h2>利用ガイド</h2><dl><dt>対象と学習分野</dt><dd>{E(p['grade'])}<br>{E(p['category'])}</dd><dt>必要な端末や機材</dt><dd>{E(p['requirements'])}</dd><dt>利用上の注意</dt><dd>{E(p['limitations'])}</dd><dt>開発・公開状況</dt><dd>{E(p['status'] or '開発状況の明示なし')}<br>{'公開動作確認済み' if p['demoStatus']=='verified' else 'Pages配信・ローカル動作確認済み' if p['demoStatus']=='published' else '公開未確認'}<br>資料確認日：<time>{E(p['lastVerified'])}</time></dd><dt>ライセンス</dt><dd>{E(p['license'])}</dd></dl>
 <h3>出典・クレジット</h3><ul>{refs}{credits}</ul></aside></div>
 </div>''', prefix, shot['file'] if shot else 'assets/branding/share.png')
 
 
 def generate():
-    pages = {'index.html': home()}
+    pages = {'index.html': home(), 'skills/index.html': skill_page()}
     pages.update({project_link(p['id']): detail(p) for p in PROJECTS})
     pages['usage.html'] = layout('教材の利用について | ' + TITLE, '利用条件、ライセンス、プライバシーについて', 'usage.html', '''
 <div class="shell policy detail-page"><p class="kicker">USAGE & PRIVACY</p><h1>教材の利用について</h1>
@@ -260,7 +305,7 @@ def generate():
     not_found = layout('ページが見つかりません | ' + TITLE, 'ページが見つかりません', '404.html',
                        '<div class="shell detail-page"><h1>ページが見つかりません</h1><p><a class="button primary" href="index.html">ホームへ戻る</a></p></div>', noindex=True)
     pages['404.html'] = not_found.replace('<head>', f'<head>\n<base href="{BASE}">', 1)
-    urls = ['', 'usage.html', *(f'projects/{p["id"]}/' for p in PROJECTS)]
+    urls = ['', 'usage.html', 'skills/', *(f'projects/{p["id"]}/' for p in PROJECTS)]
     entries = ''.join(f'  <url><loc>{BASE + path}</loc></url>\n' for path in urls)
     pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '</urlset>\n'
     pages['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n'

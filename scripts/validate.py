@@ -1,4 +1,5 @@
 """Validate catalogue invariants and all generated local links."""
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -39,14 +40,18 @@ def main():
     for p in PROJECTS:
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', p['id'])
         assert p['category'] in CATEGORIES
-        assert p['demoStatus'] in {'verified', 'unverified'}
+        assert p['demoStatus'] in {'verified', 'unverified', 'published'}
         assert set(p['relatedProjects']) <= BY_ID.keys()
         assert p['description'] and p['learningObjectives'] and p['sourceReferences']
-        if p['demoStatus'] == 'verified':
+        if p['demoStatus'] != 'unverified':
             assert urlsplit(p['demoUrl']).scheme == 'https'
         for shot in p['screenshots']:
             assert (ROOT / shot['file']).is_file() and shot['alt']
             assert shot['width'] > 0 and shot['height'] > 0 and p['screenshotSource']['commit']
+    for skill in json.loads((ROOT/'data/skills.json').read_text()):
+        url = urlsplit(skill['shareUrl'])
+        assert not skill['shareUrl'] or (url.scheme=='https' and url.netloc=='gemini.google.com' and not url.path.startswith('/gem/')), 'Check public Skill URL'
+        assert skill['id'] in {'coach','idea','code','program'}
     for row in PRACTICES:
         assert set(row['related']) <= BY_ID.keys()
     for row in RESOURCES:
