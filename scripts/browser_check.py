@@ -84,6 +84,12 @@ def main():
         page = browser.new_page(viewport={'width':390,'height':844}, permissions=['clipboard-read', 'clipboard-write'])
         page.goto(url + 'skills/')
         assert_layout(page)
+        public_skills = json.loads((ROOT / 'data/skills.json').read_text())
+        for skill in public_skills:
+            if skill['shareUrl']:
+                launch = page.locator('#' + skill['id']).get_by_role('link', name='Geminiでスキルを開く')
+                expect(launch).to_be_visible()
+                expect(launch).to_have_attribute('href', skill['shareUrl'])
         for role in ('coach', 'idea', 'code', 'program'):
             card = page.locator('#' + role)
             card.locator('button[data-skill-copy]').click()

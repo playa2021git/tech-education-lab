@@ -16,9 +16,9 @@
   {
     "id": "code",
     "title": "コードメーカーV3",
-    "description": "光・音・重量・数値無線の入門コードを作る。",
+    "description": "作りたい動作やプロンプトメーカーの指示文から、Block2Script V3のコードを作成・修正します。",
     "example": "例　重さが200 g以上なら月を表示し、軽くなったら消してください。",
-    "shareUrl": ""
+    "shareUrl": "https://gemini.google.com/customize/skills/d/1gSszAZgh7l1e6DrXM59sF-U8UN_brinQ?usp=sharing"
   },
   {
     "id": "program",

@@ -140,23 +140,24 @@ def skill_page():
         key = row['id']
         text = (ROOT / 'skills' / (key + '.txt')).read_text()
         launch = external(row['shareUrl'], 'Geminiでスキルを開く', 'button primary') if row['shareUrl'] else ''
+        copy_label = '入門用の指示文をコピー' if key == 'code' else '指示文をコピー'
         extra = external('https://github.com/playa2021git/block2script-v3/tree/main/docs/gem-knowledge', 'V3の命令辞書を見る') if key == 'code' else ''
         cards.append(f'''<article id="{key}" class="skill-card">
 <p class="kicker">0{i} / {len(text):,} 文字</p><h2>{E(row['title'])}</h2>
 <p>{E(row['description'])}</p><blockquote>{E(row['example'])}</blockquote>
-<div class="hero-actions">{launch}<button type="button" class="button primary" data-skill-copy hidden>指示文をコピー</button><a href="{key}.txt" download class="button secondary">保存 .txt ↓</a></div>
+<div class="hero-actions">{launch}<button type="button" class="button primary" data-skill-copy hidden>{copy_label}</button><a href="{key}.txt" download class="button secondary">保存 .txt ↓</a></div>
 <p role="status"></p><details><summary>指示文の全文を読む</summary><pre tabindex="0"><code>{E(text)}</code></pre></details>
 {extra}</article>''')
     links = ''.join(f'<a href="#{r["id"]}">{label}</a>' for r,label in zip(read('skills'),['構想','構想図','コード','解説図']))
     return layout('再発明のAIスキル | '+TITLE, '発想からプログラム解説まで、コピーして使える公開用の指示文。', 'skills/', f'''
 <div class="shell detail-page">
 <p class="kicker">RE:INVENT / AI SKILLS</p><h1>再発明を支える、4つのAIスキル。</h1>
-<p class="lead">指示文をコピーし、Geminiのスキル作成画面に貼り付けます。チャットで試す場合は、指示文のあとに相談内容を続けてください。</p>
-<p>ファイルの添付は不要です。入力欄の上限や画像生成の可否は利用環境で確認してください。個人情報や未公開資料は入力しないでください。</p>
+<p class="lead">コードメーカーV3は「Geminiでスキルを開く」から利用できます。指示文をコピーして使う場合は、チャットに貼り付けてから相談内容を続けてください。</p>
+<p>このページで配布するTXTは添付なしで試せます。入力欄の上限や画像生成の可否は利用環境で確認してください。個人情報や未公開資料は入力しないでください。</p>
 <div class="skill-nav">{links}</div>
 <div class="skill-grid">{''.join(cards)}</div>
 <section class="detail-section"><h2>生成したコードを試す</h2>
-<p>コードメーカーは入門用です。例にない命令は、V3のブロックから得たScriptや命令辞書の該当箇所を相談文に加えます。生成したコードは仮想基板で検証し、実機の配線・電源・停止条件を確認してください。</p>
+<p>コピー・保存できるコードメーカーの指示文は入門版です。例にない命令は、V3のブロックから得たScriptや命令辞書の該当箇所を相談文に加えます。生成したコードは仮想基板で検証し、実機の配線・電源・停止条件を確認してください。</p>
 <a class="button primary" href="../projects/block2script/index.html#hardware">V3のサンプルを見る →</a></section></div><script defer src="skills.js"></script>''', '../')
 
 
@@ -175,7 +176,7 @@ def hardware():
                 ('radio','無線で42を送る','仮想基板2台で、Aを押して相手の数値とハートを確認。実機は同じグループに設定します。')]
     cards = ''.join(f'<article class="sample-card"><h3>{title}</h3><p>{text}</p>{external(BY_ID["block2script"]["demoUrl"]+"examples/"+key+".sb3","作品を保存 .sb3","button secondary")}</article>' for key,title,text in examples)
     return f'''<section class="detail-section" id="hardware"><h2>V3で試す、3つの基板サンプル</h2><p>作品を保存し、V3の「ファイル」から読み込みます。まずは仮想基板で緑の旗を押してください。</p><div class="hardware-grid">{cards}</div>
-<div class="hero-actions">{external('https://playa2021git.github.io/reinvent-manual/?via=lab#usb','USB接続と共通HEXの準備','button secondary')}<a href="../../skills/index.html#code" class="button primary">コードメーカーV3の指示文 →</a></div></section>'''
+<div class="hero-actions">{external('https://playa2021git.github.io/reinvent-manual/?via=lab#usb','USB接続と共通HEXの準備','button secondary')}<a href="../../skills/index.html#code" class="button primary">コードメーカーV3を使う →</a></div></section>'''
 
 
 def home():
