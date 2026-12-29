@@ -292,7 +292,7 @@ def detail(p):
 
 
 def generate():
-    pages = {'index.html': home(), 'skills/index.html': skill_page()}
+    pages = {'index.html': (ROOT / 'templates' / 'home.html').read_text(encoding='utf-8'), 'skills/index.html': skill_page()}
     pages.update({project_link(p['id']): detail(p) for p in PROJECTS})
     pages['usage.html'] = layout('教材の利用について | ' + TITLE, '利用条件、ライセンス、プライバシーについて', 'usage.html', '''
 <div class="shell policy detail-page"><p class="kicker">USAGE & PRIVACY</p><h1>教材の利用について</h1>

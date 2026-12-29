@@ -465,54 +465,6 @@
     "background": "動作仕様を言葉にし、使う装置や開始・停止条件を確認してから生成AIに提示する。"
   },
   {
-    "id": "rivet-shift",
-    "title": "RIVET SHIFT",
-    "subtitle": "BRIDGE DESIGN",
-    "description": "部材を組み合わせて橋を架け、車が通るときの荷重を観察。崩れた箇所や部材の配置から構造を改良する物理パズルです。",
-    "category": "材料と加工の技術",
-    "tags": [
-      "構造",
-      "シミュレーション",
-      "ゲーム型学習",
-      "技術の評価"
-    ],
-    "featured": false,
-    "featuredOrder": null,
-    "displayOrder": 7,
-    "status": null,
-    "grade": "中学校技術科（学年は授業計画に応じて）",
-    "learningObjectives": [
-      "部材配置と荷重の分散の関係を、試行の結果を使って説明できる。"
-    ],
-    "features": [
-      "ステージ選択",
-      "橋の補強と荷重の観察",
-      "車の通過による検証"
-    ],
-    "lessonIdeas": [
-      "同じ部材数で配置を変え、どのように荷重を分散できるかを説明する。"
-    ],
-    "requirements": "ブラウザ。3D描画に対応した端末。",
-    "limitations": "教育用の簡易シミュレーション。実際の構造設計には使用できません。",
-    "repositoryUrl": "https://github.com/playa2021git/rivet-shift",
-    "demoUrl": "https://playa2021git.github.io/rivet-shift/",
-    "demoStatus": "unverified",
-    "relatedProjects": [
-      "earthquake-sim"
-    ],
-    "license": "教材本体は未確認。同梱Three.jsはMIT。",
-    "credits": [],
-    "sourceReferences": [
-      "https://github.com/playa2021git/rivet-shift/blob/c95a1bc80397c5b244956c2bd340fdc7ddfdb061/README.md"
-    ],
-    "lastVerified": "2026-12-11",
-    "commit": "c95a1bc80397c5b244956c2bd340fdc7ddfdb061",
-    "screenshot": null,
-    "screenshots": [],
-    "screenshotSource": null,
-    "background": "部材をどこに足すかという設計上の選択と、車が通るときの結果を観察でつなげる。"
-  },
-  {
     "id": "home-power",
     "title": "おうちの電気シミュレーター",
     "subtitle": "ELECTRICAL ENERGY",
@@ -662,9 +614,7 @@
     "repositoryUrl": "https://github.com/playa2021git/japanese-house-earthquake-sim",
     "demoUrl": "https://playa2021git.github.io/japanese-house-earthquake-sim/",
     "demoStatus": "unverified",
-    "relatedProjects": [
-      "rivet-shift"
-    ],
+    "relatedProjects": [],
     "license": "MIT",
     "credits": [],
     "sourceReferences": [
